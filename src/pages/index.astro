@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Terminal, ArrowRight, Cpu, Briefcase, Award, ShieldCheck } from 'lucide-astro';
+---
+
+<BaseLayout>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+    <!-- Hero Terminal Strip -->
+    <div class="mb-8 inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-secondary)]">
+      <span class="w-2 h-2 rounded-full bg-[var(--color-accent-signal)] animate-pulse"></span>
+      <span>ankit@iimr:~$ whoami --role=ops-ai-hybrid</span>
+    </div>
+
+    <!-- Main Hero -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-8 space-y-6">
+        <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-[var(--color-text-primary)]">
+          Operations, Strategy <span class="text-[var(--color-accent-primary)]">&times;</span> Applied AI.
+        </h1>
+        <p class="text-lg sm:text-xl text-[var(--color-text-secondary)] max-w-2xl leading-relaxed">
+          MBA Candidate at <strong class="text-[var(--color-text-primary)]">IIM Raipur</strong> & B.Tech from <strong class="text-[var(--color-text-primary)]">IIT Roorkee</strong>. Designing governance frameworks, scaling enterprise strategies, and building production-grade optimization & AI systems.
+        </p>
+
+        <div class="flex flex-wrap gap-4 pt-4">
+          <a
+            href="/projects"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[var(--color-accent-primary)] text-[var(--color-bg-base)] font-semibold font-mono text-sm hover:opacity-90 transition-opacity"
+          >
+            Explore Case Studies <ArrowRight class="w-4 h-4" />
+          </a>
+          <a
+            href="/resume"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] text-[var(--color-text-primary)] font-mono text-sm hover:bg-[var(--color-bg-elevated)] transition-colors"
+          >
+            View Resume PDF
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Stats Card -->
+      <div class="lg:col-span-4 bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg p-6 space-y-6">
+        <div class="flex items-center justify-between border-b border-[var(--color-border-subtle)] pb-4 font-mono text-xs text-[var(--color-text-muted)]">
+          <span>SYSTEM_SUMMARY</span>
+          <span class="text-[var(--color-accent-signal)]">ONLINE</span>
+        </div>
+
+        <div class="space-y-4 font-mono text-xs">
+          <div class="flex justify-between items-center py-2 border-b border-[var(--color-border-subtle)]/50">
+            <span class="text-[var(--color-text-secondary)]">CURRENT_INSTITUTION</span>
+            <span class="text-[var(--color-text-primary)] font-semibold">IIM Raipur (MBA)</span>
+          </div>
+          <div class="flex justify-between items-center py-2 border-b border-[var(--color-border-subtle)]/50">
+            <span class="text-[var(--color-text-secondary)]">ENGINEERING_BASE</span>
+            <span class="text-[var(--color-text-primary)] font-semibold">IIT Roorkee (B.Tech)</span>
+          </div>
+          <div class="flex justify-between items-center py-2 border-b border-[var(--color-border-subtle)]/50">
+            <span class="text-[var(--color-text-secondary)]">FLAGSHIP_CASE_STUDIES</span>
+            <span class="text-[var(--color-accent-primary)] font-semibold">5 Active</span>
+          </div>
+          <div class="flex justify-between items-center py-2">
+            <span class="text-[var(--color-text-secondary)]">VERIFIED_CREDENTIALS</span>
+            <span class="text-[var(--color-accent-signal)] font-semibold">LSSGB, CSM, PBI</span>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <a
+            href="/about"
+            class="block w-full text-center py-2.5 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-primary)] hover:border-[var(--color-accent-primary)]/40 transition-colors"
+          >
+            // read full background
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

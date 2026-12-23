@@ -1,0 +1,42 @@
+{
+  "name": "e-portfolio",
+  "version": "1.0.0",
+  "description": "Ankit Kumar Arya - Professional E-Portfolio (Operations/Consulting + Applied AI Hybrid)",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "keywords": [
+    "portfolio",
+    "operations",
+    "consulting",
+    "applied-ai",
+    "mba",
+    "astro"
+  ],
+  "author": "Ankit Kumar Arya",
+  "license": "MIT",
+  "devDependencies": {
+    "@astrojs/mdx": "^8.2.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
+    "astro": "^7.5.3",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "lucide-astro": "^0.556.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12"
+  }
+}

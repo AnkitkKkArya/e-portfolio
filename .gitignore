@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+Resume Verification SIP/
+Ankit's project portfolio.pdf
+.DS_Store
+Thumbs.db
