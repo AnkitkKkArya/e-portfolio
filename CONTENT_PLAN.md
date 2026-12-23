@@ -78,7 +78,7 @@
   - Reviewed contracts across 14 markets for compliance gaps; 36-month regulatory tracking covering 22 labor law changes.
   - HR initiative prioritization framework (business impact, compliance, competitiveness).
   - Analyzed 3,000+ appraisal comments (5 positive, 5 negative themes) & diagnosed layout faults in 14-page appraisal report.
-- **HastIndia** — Founder's Office Intern: Research & Strategy | `[TODO: confirm dates]`
+- **HastIndia** — Founder's Office Intern: Research & Strategy | Aug 2023 – Dec 2023
   - Engaged 30+ artisans on pricing, middlemen challenges, sustainability, and e-commerce exposure.
   - Analyzed Indian/global handicraft markets and competitors.
 
@@ -93,7 +93,7 @@
   - 5+ intra/inter-college events; academic/project guidance for 330+ students; 5+ HR Buzz newsletters, 1 annual HR magazine, 40+ weekly HR phrases; recruited & mentored 7 juniors.
 - **Yukti 3.0 Business Conclave (IIM Raipur)** | 2025–26
   - 3-day Boardroom Simulation for 20+ teams with industry judges; developed 100+ business cases.
-- **Advisory Head & Project Head, Enactus IIT Roorkee** | `[TODO: confirm exact years]`
+- **Advisory Head (2024–2025) & Project Head, Enactus IIT Roorkee** | 2022–2025
   - Directed team of 5; 5+ events; represented Enactus at 3 national competitions.
 - **Joint Secretary, Outreach Cell, IIT Roorkee** | 2024–25
   - Led team of 7; spearheaded GambitoR question paper creation (2,500+ in 1st edition, ~9,000 in 2nd).

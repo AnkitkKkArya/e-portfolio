@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { FileText, Download, ExternalLink, AlertCircle } from 'lucide-astro';
+---
+
+<BaseLayout>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+    <!-- Terminal Breadcrumb -->
+    <div class="mb-8 inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-secondary)]">
+      <span class="w-2 h-2 rounded-full bg-[var(--color-accent-primary)]"></span>
+      <span>ankit@iimr:~$ view /documents/Ankit_Kumar_Arya_Resume.pdf</span>
+    </div>
+
+    <!-- Header Section -->
+    <div class="space-y-4 mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest">
+        <span>08_resume</span>
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-bold text-[var(--color-text-primary)] tracking-tight">
+        Curriculum <span class="text-[var(--color-accent-primary)]">Vitae</span>
+      </h1>
+      <p class="text-[var(--color-text-secondary)] max-w-3xl text-lg leading-relaxed">
+        Professional resume detailing academic background at IIM Raipur and IIT Roorkee, professional internships, and optimization engineering experience.
+      </p>
+    </div>
+
+    <!-- Resume Actions & PDF Viewer Section -->
+    <div class="space-y-8">
+      <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <div class="p-3 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] text-[var(--color-accent-primary)]">
+            <FileText class="w-8 h-8" />
+          </div>
+          <div class="space-y-1">
+            <h2 class="font-mono text-sm font-semibold text-[var(--color-text-primary)]">Ankit_Kumar_Arya_Resume.pdf</h2>
+            <p class="font-mono text-xs text-[var(--color-text-muted)]">Target: Operations / Consulting &times; Applied AI Hybrid</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <a
+            href="/documents/Ankit_Kumar_Arya_Resume.pdf"
+            download
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[var(--color-accent-primary)] text-[var(--color-bg-base)] font-mono text-xs font-semibold hover:opacity-90 transition-opacity"
+          >
+            <Download class="w-4 h-4" /> Download PDF
+          </a>
+        </div>
+      </div>
+
+      <!-- PDF Viewer Placeholder / Embed -->
+      <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg p-8 space-y-6 text-center">
+        <div class="p-4 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] inline-flex items-center gap-2 font-mono text-xs text-[var(--color-accent-warn)]">
+          <AlertCircle class="w-4 h-4" />
+          <span>[TODO: place final PDF at public/documents/Ankit_Kumar_Arya_Resume.pdf]</span>
+        </div>
+
+        <!-- Embedded object / iframe fallback -->
+        <div class="w-full h-[600px] border border-[var(--color-border-subtle)] rounded bg-[var(--color-bg-elevated)] flex flex-col items-center justify-center p-6 space-y-4">
+          <FileText class="w-16 h-16 text-[var(--color-text-muted)] animate-pulse" />
+          <div class="font-mono text-sm text-[var(--color-text-primary)]">Embedded PDF Viewer Preview</div>
+          <p class="font-mono text-xs text-[var(--color-text-secondary)] max-w-md">
+            Once <code class="text-[var(--color-accent-primary)]">Ankit_Kumar_Arya_Resume.pdf</code> is placed in <code class="text-[var(--color-accent-primary)]">public/documents/</code>, the interactive PDF viewer will render automatically.
+          </p>
+          <a
+            href="/documents/Ankit_Kumar_Arya_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-primary)] hover:border-[var(--color-accent-primary)]/40 transition-colors"
+          >
+            Open Raw PDF <ExternalLink class="w-3.5 h-3.5" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

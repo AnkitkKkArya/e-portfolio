@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { GraduationCap, Briefcase, Award, ArrowRight } from 'lucide-astro';
+---
+
+<BaseLayout>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+    <!-- Terminal Breadcrumb -->
+    <div class="mb-8 inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-secondary)]">
+      <span class="w-2 h-2 rounded-full bg-[var(--color-accent-primary)]"></span>
+      <span>ankit@iimr:~$ cat about.md</span>
+    </div>
+
+    <!-- Header Section -->
+    <div class="space-y-4 mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest">
+        <span>02_about</span>
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-bold text-[var(--color-text-primary)] tracking-tight">
+        Background & <span class="text-[var(--color-accent-primary)]">Positioning</span>
+      </h1>
+      <p class="text-[var(--color-text-secondary)] max-w-3xl text-lg leading-relaxed">
+        Bridging analytical rigor from elite technical training with executive strategy and enterprise operations.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <!-- Main Content -->
+      <div class="lg:col-span-8 space-y-12">
+        <!-- Positioning Card -->
+        <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg p-8 space-y-6">
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] font-mono flex items-center gap-2">
+            <span class="text-[var(--color-accent-primary)]">//</span> Operations / Consulting &times; Applied AI Hybrid
+          </h2>
+          <div class="space-y-4 text-[var(--color-text-secondary)] leading-relaxed">
+            <p>
+              I am an MBA candidate at the <strong class="text-[var(--color-text-primary)]">Indian Institute of Management Raipur (2025–2027)</strong> and an engineering graduate in Metallurgical & Materials Engineering from the <strong class="text-[var(--color-text-primary)]">Indian Institute of Technology Roorkee (2021–2025)</strong>.
+            </p>
+            <p>
+              My professional orientation merges quantitative systems design with business strategy. Unlike traditional strategists who stop at slide decks, or engineers who build in isolation, I design governance frameworks, analyze complex operational bottlenecks, and write production-grade software, optimization solvers, and multi-agent AI workflows.
+            </p>
+            <p>
+              Whether structuring global total rewards frameworks at TVS Motor Company, developing bio-layer scaffolds for wound healing, or building multi-tenant SaaS simulation platforms, my work is driven by empirical validation, rigorous cost-benefit modeling, and clean architectural execution.
+            </p>
+          </div>
+        </div>
+
+        <!-- Education Table Section -->
+        <div class="space-y-6">
+          <h3 class="text-2xl font-bold text-[var(--color-text-primary)] tracking-tight flex items-center gap-3">
+            <GraduationCap class="w-6 h-6 text-[var(--color-accent-primary)]" />
+            Academic Foundation
+          </h3>
+          
+          <div class="overflow-x-auto border border-[var(--color-border-subtle)] rounded-lg bg-[var(--color-bg-surface)]">
+            <table class="w-full text-left border-collapse font-mono text-xs">
+              <thead>
+                <tr class="border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-elevated)] text-[var(--color-text-muted)]">
+                  <th class="p-4 uppercase tracking-wider">Credential / Degree</th>
+                  <th class="p-4 uppercase tracking-wider">Institution</th>
+                  <th class="p-4 uppercase tracking-wider">Timeline</th>
+                  <th class="p-4 uppercase tracking-wider">Distinction / Standing</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--color-border-subtle)] text-[var(--color-text-secondary)] font-sans">
+                <tr>
+                  <td class="p-4 font-semibold text-[var(--color-text-primary)] font-mono">MBA (Master of Business Administration)</td>
+                  <td class="p-4">IIM Raipur</td>
+                  <td class="p-4 font-mono">2025–2027</td>
+                  <td class="p-4">Dean's Merit List (2 consecutive terms)</td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-semibold text-[var(--color-text-primary)] font-mono">B.Tech, Metallurgical & Materials Engineering</td>
+                  <td class="p-4">IIT Roorkee</td>
+                  <td class="p-4 font-mono">2021–2025</td>
+                  <td class="p-4">70.56% | Grade 10 & Best Project Award (B.Tech Project)</td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-semibold text-[var(--color-text-primary)] font-mono">Class XII (CBSE)</td>
+                  <td class="p-4">Sunbeam School Mughalsarai</td>
+                  <td class="p-4 font-mono">2020–2021</td>
+                  <td class="p-4">95.40%</td>
+                </tr>
+                <tr>
+                  <td class="p-4 font-semibold text-[var(--color-text-primary)] font-mono">Class X (CBSE)</td>
+                  <td class="p-4">Sunbeam School Mughalsarai</td>
+                  <td class="p-4 font-mono">2018–2019</td>
+                  <td class="p-4">97.67%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar / Quick Specs -->
+      <div class="lg:col-span-4 space-y-6">
+        <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg p-6 space-y-6">
+          <div class="flex items-center justify-between border-b border-[var(--color-border-subtle)] pb-4 font-mono text-xs text-[var(--color-text-muted)]">
+            <span>CORE_PILLARS</span>
+            <span class="text-[var(--color-accent-signal)]">ACTIVE</span>
+          </div>
+
+          <div class="space-y-4 font-mono text-xs">
+            <div class="p-3 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] space-y-1">
+              <div class="text-[var(--color-accent-primary)] font-semibold">01 // Operations & Supply Chain</div>
+              <div class="text-[var(--color-text-secondary)]">Queue simulation, capacity planning, cost-benefit modeling, and Lean Six Sigma frameworks.</div>
+            </div>
+            <div class="p-3 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] space-y-1">
+              <div class="text-[var(--color-accent-primary)] font-semibold">02 // Strategy & Analytics</div>
+              <div class="text-[var(--color-text-secondary)]">Market sizing, competitor intelligence, econometric research, and Business Intelligence dashboards.</div>
+            </div>
+            <div class="p-3 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] space-y-1">
+              <div class="text-[var(--color-accent-primary)] font-semibold">03 // Applied AI & Systems</div>
+              <div class="text-[var(--color-text-secondary)]">Multi-agent orchestrations, optimization engines (CBC, OR-Tools), and full-stack SaaS builds.</div>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <a
+              href="/experience"
+              class="flex items-center justify-between w-full px-4 py-3 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-primary)] hover:border-[var(--color-accent-primary)]/40 transition-colors group"
+            >
+              <span>View Professional Roles</span>
+              <ArrowRight class="w-4 h-4 text-[var(--color-accent-primary)] group-hover:translate-x-1 transition-transform" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

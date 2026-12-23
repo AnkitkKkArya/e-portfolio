@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Mail, Linkedin, Github, Terminal, AlertCircle } from 'lucide-astro';
+---
+
+<BaseLayout>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+    <!-- Terminal Breadcrumb -->
+    <div class="mb-8 inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-secondary)]">
+      <span class="w-2 h-2 rounded-full bg-[var(--color-accent-primary)]"></span>
+      <span>ankit@iimr:~$ mailto --secure</span>
+    </div>
+
+    <!-- Header Section -->
+    <div class="space-y-4 mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest">
+        <span>09_contact</span>
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-bold text-[var(--color-text-primary)] tracking-tight">
+        Contact &amp; <span class="text-[var(--color-accent-primary)]">Channels</span>
+      </h1>
+      <p class="text-[var(--color-text-secondary)] max-w-3xl text-lg leading-relaxed">
+        Get in touch for professional opportunities in operations, consulting, strategy, and applied AI systems.
+      </p>
+    </div>
+
+    <!-- Contact Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+      <!-- LinkedIn Card -->
+      <a
+        href="https://www.linkedin.com/in/ankit-kumar-arya-069b27239/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="p-8 bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg space-y-4 hover:border-[var(--color-accent-primary)]/40 transition-colors group block"
+      >
+        <div class="p-3 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] w-fit text-[var(--color-accent-primary)] group-hover:scale-110 transition-transform">
+          <Linkedin class="w-6 h-6" />
+        </div>
+        <div class="space-y-2">
+          <div class="font-mono text-xs text-[var(--color-text-muted)]">// professional_network</div>
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent-primary)] transition-colors">LinkedIn Profile</h2>
+          <p class="text-sm text-[var(--color-text-secondary)]">Connect for professional inquiries, career opportunities, and networking.</p>
+        </div>
+      </a>
+
+      <!-- GitHub Card -->
+      <a
+        href="https://github.com/AnkitkKkArya"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="p-8 bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg space-y-4 hover:border-[var(--color-accent-primary)]/40 transition-colors group block"
+      >
+        <div class="p-3 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] w-fit text-[var(--color-accent-primary)] group-hover:scale-110 transition-transform">
+          <Github class="w-6 h-6" />
+        </div>
+        <div class="space-y-2">
+          <div class="font-mono text-xs text-[var(--color-text-muted)]">// source_code_repositories</div>
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent-primary)] transition-colors">GitHub Repositories</h2>
+          <p class="text-sm text-[var(--color-text-secondary)]">Explore open-source systems, optimization solvers, and full-stack projects.</p>
+        </div>
+      </a>
+
+      <!-- Email Card -->
+      <div class="p-8 bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg space-y-4">
+        <div class="p-3 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] w-fit text-[var(--color-accent-primary)]">
+          <Mail class="w-6 h-6" />
+        </div>
+        <div class="space-y-2">
+          <div class="font-mono text-xs text-[var(--color-accent-signal)]">// direct_communication</div>
+          <h2 class="text-xl font-bold text-[var(--color-text-primary)]">Electronic Mail</h2>
+          <div class="pt-1">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-accent-warn)]">
+              <AlertCircle class="w-3.5 h-3.5" />
+              <span>[TODO: confirm public email]</span>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--color-text-muted)] pt-1">Phone number kept private per privacy guidelines.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Terminal Status Banner -->
+    <div class="p-6 bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg font-mono text-xs flex flex-col sm:flex-row items-center justify-between gap-4 text-[var(--color-text-secondary)]">
+      <div class="flex items-center gap-3">
+        <span class="w-2.5 h-2.5 rounded-full bg-[var(--color-accent-signal)] animate-pulse"></span>
+        <span>Secure transmission protocol active. No backend form required.</span>
+      </div>
+      <div class="text-[var(--color-text-muted)]">
+        iim_raipur // iit_roorkee
+      </div>
+    </div>
+  </div>
+</BaseLayout>

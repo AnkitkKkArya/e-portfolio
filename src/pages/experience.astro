@@ -1,0 +1,90 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Briefcase, Calendar, MapPin, CheckCircle2, ArrowRight } from 'lucide-astro';
+
+const experiences = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+    <!-- Terminal Breadcrumb -->
+    <div class="mb-8 inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-secondary)]">
+      <span class="w-2 h-2 rounded-full bg-[var(--color-accent-primary)]"></span>
+      <span>ankit@iimr:~$ ls -la /experience</span>
+    </div>
+
+    <!-- Header Section -->
+    <div class="space-y-4 mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest">
+        <span>03_experience</span>
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-bold text-[var(--color-text-primary)] tracking-tight">
+        Professional <span class="text-[var(--color-accent-primary)]">Experience</span>
+      </h1>
+      <p class="text-[var(--color-text-secondary)] max-w-3xl text-lg leading-relaxed">
+        Corporate internships and strategic roles spanning global rewards governance, total rewards frameworks, and artisan market research.
+      </p>
+    </div>
+
+    <!-- Experience Timeline / List -->
+    <div class="space-y-8">
+      {experiences.map((exp, index) => (
+        <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg p-6 sm:p-8 space-y-6 relative overflow-hidden group hover:border-[var(--color-accent-primary)]/40 transition-colors">
+          <!-- Accent top border indicator -->
+          <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[var(--color-accent-primary)] to-transparent opacity-40 group-hover:opacity-100 transition-opacity"></div>
+
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--color-border-subtle)] pb-6">
+            <div class="space-y-2">
+              <div class="flex items-center gap-2 font-mono text-xs text-[var(--color-text-muted)]">
+                <span class="text-[var(--color-accent-signal)] font-semibold">0{index + 1} //</span>
+                <span>{exp.data.company}</span>
+              </div>
+              <h2 class="text-2xl font-bold text-[var(--color-text-primary)] tracking-tight">
+                {exp.data.title}
+              </h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] text-[var(--color-text-primary)]">
+                <Calendar class="w-3.5 h-3.5 text-[var(--color-accent-primary)]" />
+                <span>{exp.data.startDate} – {exp.data.endDate}</span>
+              </div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] text-[var(--color-text-secondary)]">
+                <MapPin class="w-3.5 h-3.5 text-[var(--color-text-muted)]" />
+                <span>{exp.data.location}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Highlights List -->
+          <div class="space-y-4">
+            <h3 class="font-mono text-xs text-[var(--color-text-muted)] uppercase tracking-wider">// key responsibilities & deliverables</h3>
+            <ul class="grid grid-cols-1 gap-3">
+              {exp.data.highlights.map((highlight) => (
+                <li class="flex items-start gap-3 text-[var(--color-text-secondary)] leading-relaxed">
+                  <span class="mt-1 flex-shrink-0 text-[var(--color-accent-primary)]">&gt;</span>
+                  <span>{highlight}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Bottom CTA -->
+    <div class="mt-16 p-8 bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="space-y-1 text-center sm:text-left">
+        <h3 class="font-mono text-sm text-[var(--color-text-primary)] font-semibold">Looking for technical project case studies?</h3>
+        <p class="text-sm text-[var(--color-text-secondary)]">Explore the full engineering case studies detailing system architecture and code metrics.</p>
+      </div>
+      <a
+        href="/projects"
+        class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[var(--color-accent-primary)] text-[var(--color-bg-base)] font-mono text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap"
+      >
+        View Projects <ArrowRight class="w-4 h-4" />
+      </a>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Users, Calendar, Award } from 'lucide-astro';
+---
+
+<BaseLayout>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+    <!-- Terminal Breadcrumb -->
+    <div class="mb-8 inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-secondary)]">
+      <span class="w-2 h-2 rounded-full bg-[var(--color-accent-primary)]"></span>
+      <span>ankit@iimr:~$ cat leadership/responsibilities.txt</span>
+    </div>
+
+    <!-- Header Section -->
+    <div class="space-y-4 mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest">
+        <span>06_leadership</span>
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-bold text-[var(--color-text-primary)] tracking-tight">
+        Leadership &amp; <span class="text-[var(--color-accent-primary)]">Extracurriculars</span>
+      </h1>
+      <p class="text-[var(--color-text-secondary)] max-w-3xl text-lg leading-relaxed">
+        Positions of responsibility, club coordination, national business simulations, and community outreach initiatives.
+      </p>
+    </div>
+
+    <!-- Leadership List -->
+    <div class="space-y-8">
+      <!-- HRidhaan -->
+      <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg p-6 sm:p-8 space-y-6 relative overflow-hidden group hover:border-[var(--color-accent-primary)]/40 transition-colors">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[var(--color-accent-primary)] to-transparent opacity-40"></div>
+        
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--color-border-subtle)] pb-6">
+          <div class="space-y-2">
+            <div class="font-mono text-xs text-[var(--color-accent-signal)]">01 // IIM RAIPUR</div>
+            <h2 class="text-2xl font-bold text-[var(--color-text-primary)] tracking-tight">
+              Co-Coordinator, HRidhaan (HR Club)
+            </h2>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-primary)]">
+            <Calendar class="w-3.5 h-3.5 text-[var(--color-accent-primary)]" />
+            <span>2025–2026</span>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="font-mono text-xs text-[var(--color-text-muted)] uppercase tracking-wider">// initiatives &amp; impact</h3>
+          <ul class="grid grid-cols-1 gap-3 text-[var(--color-text-secondary)]">
+            <li class="flex items-start gap-3">
+              <span class="mt-1 flex-shrink-0 text-[var(--color-accent-primary)]">&gt;</span>
+              <span>Spearheaded 5+ intra/inter-college events, providing academic and project guidance for 330+ students.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1 flex-shrink-0 text-[var(--color-accent-primary)]">&gt;</span>
+              <span>Authored and edited 5+ HR Buzz newsletters, 1 annual HR magazine, and curated 40+ weekly HR conceptual phrases.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1 flex-shrink-0 text-[var(--color-accent-primary)]">&gt;</span>
+              <span>Recruited and mentored 7 junior committee members to ensure smooth operational continuity.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Yukti 3.0 -->
+      <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg p-6 sm:p-8 space-y-6 relative overflow-hidden group hover:border-[var(--color-accent-primary)]/40 transition-colors">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[var(--color-accent-primary)] to-transparent opacity-40"></div>
+        
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--color-border-subtle)] pb-6">
+          <div class="space-y-2">
+            <div class="font-mono text-xs text-[var(--color-accent-signal)]">02 // BUSINESS_CONCLAVE</div>
+            <h2 class="text-2xl font-bold text-[var(--color-text-primary)] tracking-tight">
+              Yukti 3.0 Business Conclave (IIM Raipur)
+            </h2>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-primary)]">
+            <Calendar class="w-3.5 h-3.5 text-[var(--color-accent-primary)]" />
+            <span>2025–2026</span>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="font-mono text-xs text-[var(--color-text-muted)] uppercase tracking-wider">// responsibilities</h3>
+          <ul class="grid grid-cols-1 gap-3 text-[var(--color-text-secondary)]">
+            <li class="flex items-start gap-3">
+              <span class="mt-1 flex-shrink-0 text-[var(--color-accent-primary)]">&gt;</span>
+              <span>Designed and orchestrated a intensive 3-day Boardroom Simulation for 20+ competing teams evaluated by industry judges.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1 flex-shrink-0 text-[var(--color-accent-primary)]">&gt;</span>
+              <span>Developed 100+ business cases and evaluation rubrics for boardroom decision-making scenarios.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Enactus IIT Roorkee -->
+      <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg p-6 sm:p-8 space-y-6 relative overflow-hidden group hover:border-[var(--color-accent-primary)]/40 transition-colors">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[var(--color-accent-primary)] to-transparent opacity-40"></div>
+        
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--color-border-subtle)] pb-6">
+          <div class="space-y-2">
+            <div class="font-mono text-xs text-[var(--color-accent-signal)]">03 // IIT ROORKEE</div>
+            <h2 class="text-2xl font-bold text-[var(--color-text-primary)] tracking-tight">
+              Advisory Head (2024–2025) &amp; Project Head, Enactus IIT Roorkee
+            </h2>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-primary)]">
+            <Calendar class="w-3.5 h-3.5 text-[var(--color-accent-primary)]" />
+            <span>2022–2025</span>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="font-mono text-xs text-[var(--color-text-muted)] uppercase tracking-wider">// impact &amp; governance</h3>
+          <ul class="grid grid-cols-1 gap-3 text-[var(--color-text-secondary)]">
+            <li class="flex items-start gap-3">
+              <span class="mt-1 flex-shrink-0 text-[var(--color-accent-primary)]">&gt;</span>
+              <span>Directed a core team of 5 members, overseeing social entrepreneurship projects and community initiatives.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1 flex-shrink-0 text-[var(--color-accent-primary)]">&gt;</span>
+              <span>Organized 5+ major events and represented Enactus across 3 national-level competitions.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Outreach Cell IIT Roorkee -->
+      <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg p-6 sm:p-8 space-y-6 relative overflow-hidden group hover:border-[var(--color-accent-primary)]/40 transition-colors">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[var(--color-accent-primary)] to-transparent opacity-40"></div>
+        
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--color-border-subtle)] pb-6">
+          <div class="space-y-2">
+            <div class="font-mono text-xs text-[var(--color-accent-signal)]">04 // IIT ROORKEE</div>
+            <h2 class="text-2xl font-bold text-[var(--color-text-primary)] tracking-tight">
+              Joint Secretary, Outreach Cell, IIT Roorkee
+            </h2>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-primary)]">
+            <Calendar class="w-3.5 h-3.5 text-[var(--color-accent-primary)]" />
+            <span>2024–2025</span>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="font-mono text-xs text-[var(--color-text-muted)] uppercase tracking-wider">// outreach &amp; scale</h3>
+          <ul class="grid grid-cols-1 gap-3 text-[var(--color-text-secondary)]">
+            <li class="flex items-start gap-3">
+              <span class="mt-1 flex-shrink-0 text-[var(--color-accent-primary)]">&gt;</span>
+              <span>Led an operational team of 7 members driving student outreach and engagement initiatives.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1 flex-shrink-0 text-[var(--color-accent-primary)]">&gt;</span>
+              <span>Spearheaded GambitoR question paper creation, scaling participation from 2,500+ in the 1st edition to ~9,000 in the 2nd edition.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

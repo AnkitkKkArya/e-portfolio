@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BookOpen, FileText, Award, CheckCircle2 } from 'lucide-astro';
+---
+
+<BaseLayout>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+    <!-- Terminal Breadcrumb -->
+    <div class="mb-8 inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-secondary)]">
+      <span class="w-2 h-2 rounded-full bg-[var(--color-accent-primary)]"></span>
+      <span>ankit@iimr:~$ cat research/publications.log</span>
+    </div>
+
+    <!-- Header Section -->
+    <div class="space-y-4 mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest">
+        <span>05_research</span>
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-bold text-[var(--color-text-primary)] tracking-tight">
+        Academic & <span class="text-[var(--color-accent-primary)]">Research</span>
+      </h1>
+      <p class="text-[var(--color-text-secondary)] max-w-3xl text-lg leading-relaxed">
+        Empirical investigations, materials science innovation, market research, and graduate coursework case analyses.
+      </p>
+    </div>
+
+    <!-- Main Sections -->
+    <div class="space-y-12">
+      <!-- 01. B.Tech Major Project -->
+      <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--color-border-subtle)] pb-6">
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 font-mono text-xs text-[var(--color-accent-signal)]">
+              <span>01 // MATERIALS_SCIENCE &amp; BIOMEDICAL</span>
+              <span>•</span>
+              <span class="text-[var(--color-text-muted)]">IIT Roorkee (B.Tech Project)</span>
+            </div>
+            <h2 class="text-2xl font-bold text-[var(--color-text-primary)] tracking-tight">
+              Innovative Strategies for Enhanced Wound Healing
+            </h2>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-accent-primary)]">
+            <Award class="w-4 h-4" />
+            <span>Grade 10 &amp; Best Project Award</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div class="lg:col-span-2 space-y-4 text-[var(--color-text-secondary)] leading-relaxed">
+            <p>
+              Designed and evaluated an advanced bi-layer scaffold combining 210 nm nanofiber technology with hydrogel matrices functionalized with natural extracts (Aloe Vera and Mango Leaf extracts).
+            </p>
+            <p>
+              Conducted exhaustive materials characterization through 10+ analytical tests including Scanning Electron Microscopy (SEM), Fourier-Transform Infrared Spectroscopy (FTIR), MTT cell viability assays, and UV-Vis spectroscopy.
+            </p>
+          </div>
+          <div class="space-y-3 font-mono text-xs bg-[var(--color-bg-elevated)] p-4 rounded border border-[var(--color-border-subtle)]">
+            <div class="text-[var(--color-text-primary)] font-semibold border-b border-[var(--color-border-subtle)] pb-2">// QUANTITATIVE_FINDINGS</div>
+            <div class="flex justify-between py-1">
+              <span class="text-[var(--color-text-secondary)]">Fiber Reduction:</span>
+              <span class="text-[var(--color-accent-primary)]">~12.5% diameter drop</span>
+            </div>
+            <div class="flex justify-between py-1">
+              <span class="text-[var(--color-text-secondary)]">Aloe Contact Angle:</span>
+              <span class="text-[var(--color-accent-primary)]">100° &rarr; 80°</span>
+            </div>
+            <div class="flex justify-between py-1">
+              <span class="text-[var(--color-text-secondary)]">Mango Contact Angle:</span>
+              <span class="text-[var(--color-accent-primary)]">95° &rarr; 75°</span>
+            </div>
+            <div class="flex justify-between py-1 border-t border-[var(--color-border-subtle)]/50 pt-2">
+              <span class="text-[var(--color-text-secondary)]">Testing Suite:</span>
+              <span class="text-[var(--color-accent-signal)]">10+ Verified Tests</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02. Gold & Silver Markets -->
+      <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg p-6 sm:p-8 space-y-6">
+        <div class="border-b border-[var(--color-border-subtle)] pb-6 space-y-2">
+          <div class="font-mono text-xs text-[var(--color-accent-signal)]">02 // ECONOMETRIC_RESEARCH</div>
+          <h2 class="text-2xl font-bold text-[var(--color-text-primary)] tracking-tight">
+            Gold &amp; Silver Markets Across Centuries
+          </h2>
+        </div>
+        <p class="text-[var(--color-text-secondary)] leading-relaxed">
+          Conducted longitudinal market research tracing the macroeconomic behavior, purchasing power parity, and valuation dynamics of precious metals across centuries, utilizing historical datasets from Measuring Worth and Jastram's seminal work <em>The Golden Constant</em>.
+        </p>
+      </div>
+
+      <!-- 03. Business Cases & Coursework -->
+      <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg p-6 sm:p-8 space-y-6">
+        <div class="border-b border-[var(--color-border-subtle)] pb-6 space-y-2">
+          <div class="font-mono text-xs text-[var(--color-accent-signal)]">03 // STRATEGY_&amp;_COURSEWORK_ARCHIVE</div>
+          <h2 class="text-2xl font-bold text-[var(--color-text-primary)] tracking-tight">
+            Business Cases &amp; Strategic Coursework
+          </h2>
+          <p class="text-sm text-[var(--color-text-secondary)]">Selected reports, financial simulations, and analytical case deliverables produced during MBA &amp; engineering coursework.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 font-sans">
+          <div class="p-4 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] space-y-2">
+            <div class="font-mono text-xs text-[var(--color-accent-primary)]">Sales Supervision &amp; Control</div>
+            <h3 class="font-bold text-[var(--color-text-primary)] text-sm">SDM Comprehensive Report (478-page draft)</h3>
+            <p class="text-xs text-[var(--color-text-secondary)]">Analyzed 11 company profiles under guidance of Dr. Sanjeev Prashar, evaluating supervisory frameworks and channel control.</p>
+          </div>
+
+          <div class="p-4 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] space-y-2">
+            <div class="font-mono text-xs text-[var(--color-accent-primary)]">Nobel llac (HBS 9-519-067)</div>
+            <h3 class="font-bold text-[var(--color-text-primary)] text-sm">Financial Models &amp; Compensation Design</h3>
+            <p class="text-xs text-[var(--color-text-secondary)]">Developed comprehensive financial models and evaluated tiered executive compensation structures.</p>
+          </div>
+
+          <div class="p-4 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] space-y-2">
+            <div class="font-mono text-xs text-[var(--color-accent-primary)]">Weikang Pharmaceutical (Ivey 9B16A059)</div>
+            <h3 class="font-bold text-[var(--color-text-primary)] text-sm">Channel Conflict Resolution Plan</h3>
+            <p class="text-xs text-[var(--color-text-secondary)]">Formulated strategic distributor alignment and pricing governance to resolve channel friction.</p>
+          </div>
+
+          <div class="p-4 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] space-y-2">
+            <div class="font-mono text-xs text-[var(--color-accent-primary)]">Fortune Rice (AWL Agri Business)</div>
+            <h3 class="font-bold text-[var(--color-text-primary)] text-sm">Market Share Expansion Strategy</h3>
+            <p class="text-xs text-[var(--color-text-secondary)]">Authored a 12-slide strategic blueprint to double regional market share over a 3-year horizon.</p>
+          </div>
+
+          <div class="p-4 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] space-y-2">
+            <div class="font-mono text-xs text-[var(--color-accent-primary)]">K-12 Growth &amp; Marketing Strategy</div>
+            <h3 class="font-bold text-[var(--color-text-primary)] text-sm">Institutional Expansion Plan</h3>
+            <p class="text-xs text-[var(--color-text-secondary)]">Designed a 12-month GTM strategy targeting 60 Tier 1–3 schools with a 3.74 Cr Year 1 revenue model (7,000+ students).</p>
+          </div>
+
+          <div class="p-4 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] space-y-2">
+            <div class="font-mono text-xs text-[var(--color-accent-primary)]">Advanced Analytics Coursework</div>
+            <h3 class="font-bold text-[var(--color-text-primary)] text-sm">Operations Research &amp; ML Modeling</h3>
+            <p class="text-xs text-[var(--color-text-secondary)]">Container revenue management &amp; crew scheduling (Excel Solver), laptop price regression (R), German Credit classification, and QLoRA fine-tuning experiments.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
