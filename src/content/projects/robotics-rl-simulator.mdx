@@ -1,11 +1,15 @@
 ---
 title: "Robotics RL Simulator"
-description: "MuJoCo-based custom PPO reinforcement learning for robotic reaching and grasping."
+description: "From-scratch MuJoCo 3.10 + custom PyTorch PPO simulator for Franka Panda arm reach and Unitree Go1 quadruped locomotion."
 pubDate: 2026-02-15
-tags: ["Robotics", "RL", "MuJoCo", "Python"]
-metrics: ["100%_SUCCESS", "CUSTOM_PPO"]
+tags: ["Robotics", "RL", "MuJoCo", "PyTorch", "Gymnasium"]
+metrics: ["MUJOCO_3.10", "CUSTOM_PPO", "PYTORCH"]
 isFlagship: false
 order: 11
 ---
 
-Implementation of a custom Proximal Policy Optimization (PPO) algorithm for robotic arms to achieve 100% reach and grasp success in a simulated environment.
+A from-scratch, physics-based robotics reinforcement learning simulator built on **MuJoCo 3.10** (`mujoco_menagerie` models for **Franka Emika Panda** and **Unitree Go1**), **Gymnasium 1.3.0**, and **PyTorch 2.13.0** (`tensorboard`, `numpy`, `pyyaml`, `imageio[ffmpeg]`).
+
+- **Custom PPO (`agents/`):** Hand-rolled clipped surrogate objective, clipped value loss, GAE, orthogonal initialization, and KL-based early stopping (rather than relying on Stable-Baselines3, which is kept only as an optional dev comparison dependency).
+- **Control Design:** Position-delta PD control matching native `<position>` actuators on both robots, with CPU-parallel MuJoCo environments and GPU policy/value updates targeting an 8 GB VRAM laptop.
+- **Status & Scope:** Full environment, PPO, YAML training loop (`arm_reach.yaml`, `quadruped_walk.yaml`), evaluation, video recording, and `pytest` infrastructure are implemented and smoke-tested. `ArmGraspEnv` is scaffolded as an untrained stretch goal, and no sim-to-real transfer or uneven-terrain randomization is claimed.

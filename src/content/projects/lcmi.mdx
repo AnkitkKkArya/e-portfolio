@@ -1,29 +1,32 @@
 ---
 title: "Learning Culture Maturity Index (LCMI)"
-description: "Solo build full-stack diagnostic web app with 10 dashboards and weighted scoring logic."
+description: "Solo-built full-stack diagnostic web app with 8-dimension survey flow, weighted maturity scoring, and executive dashboards."
 pubDate: 2026-06-01
-tags: ["HR Analytics", "Full-Stack", "React", "Google Sheets Sync"]
+tags: ["HR Analytics", "React", "Vite", "Tailwind CSS", "Recharts"]
 liveUrl: "https://tvsm-culture-diagnostic.vercel.app"
-metrics: ["SOLO_BUILD", "10_DASHBOARDS"]
+metrics: ["SOLO_BUILD", "8_DIMENSIONS", "13_VIEWS"]
 isFlagship: true
 order: 2
 ---
 
-## 01 // PROBLEM
-Organizations struggle to measure and visualize the maturity of their learning culture. Existing methods are often manual, static, and fail to provide actionable insights. The goal was to create a dynamic diagnostic tool that could assess, score, and visualize learning maturity across various dimensions.
+## Problem
+Organizations often measure learning culture through manual spreadsheets or static surveys that fail to surface dimension-level gaps. The goal was to build a self-contained diagnostic web app that collects structured responses, scores maturity consistently, and translates results into actionable dashboards for leadership.
 
-## 02 // ARCHITECTURE
-- **Solo Build:** Designed and implemented the entire stack independently.
-- **Frontend:** React-based interactive dashboards (10 unique views).
-- **Logic:** Custom weighted scoring algorithm based on behavioral rubrics.
-- **Data Sync:** Real-time synchronization with Google Sheets for flexible data entry and management.
+## Architecture
+- **Solo Build:** Designed, built, and deployed end-to-end independently using React, Vite, Tailwind CSS (`@tailwindcss/vite`), and `react-router-dom`.
+- **Survey Flow:** Landing → Demographics → 8 dimension screens → Open-ended feedback → Confirmation, backed by React Context (`SurveyContext`).
+- **Analytics Dashboard (behind PIN gate):** Overview, Heatmap, Dimension Dive, Respondents, Recommendations, and Export views powered by `DashboardContext` and `recharts`.
+- **Scoring Engine (`scoring.js`):** Normalized `scoreResponse()` and `computeAggregateDimensionScores()` to return a consistent maturity object shape (`level`, `label`, `color`, `bgColor`, `textColor`), fixing a shape mismatch that previously broke downstream dashboard views.
+- **Export & Reporting:** Client-side PDF/spreadsheet export via `jspdf`, `html2canvas`, and `xlsx`.
 
-## 03 // OUTCOMES
-- Delivered a fully functional diagnostic web app.
-- Provided clear visualization of organizational learning gaps.
-- Enabled data-driven decision-making for HR leadership.
+## Outcomes
+- Live deployed frontend at [tvsm-culture-diagnostic.vercel.app](https://tvsm-culture-diagnostic.vercel.app).
+- Unified survey collection and visual diagnostic reporting inside one lightweight client-side app.
 
-## 04 // EVIDENCE
+## Trade-Offs & Notes
+- Company-confidential exports and raw respondent data are excluded from the public portfolio.
+- Authentication uses a lightweight client-side PIN gate suitable for internal prototype demos rather than enterprise SSO.
+
+## Evidence
 - Live App: [https://tvsm-culture-diagnostic.vercel.app](https://tvsm-culture-diagnostic.vercel.app)
-- [TODO: Redacted Report Samples]
-- Repo: [Private Repository]
+- Repository: Private repository

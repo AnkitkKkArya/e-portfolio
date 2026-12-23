@@ -1,31 +1,30 @@
 ---
 title: "Multi-Agent Orchestration Framework"
-description: "Reusable local framework implementing debate, supervisor/worker, and reflection patterns."
+description: "Local-first Ollama multi-agent system spanning symmetric Debate Arena, Supervisor/Worker, Reflection, and LangGraph workflows."
 pubDate: 2026-08-10
-tags: ["AI", "Systems", "Python", "FastAPI", "Ollama"]
-metrics: ["OLLAMA_POWERED", "8GB_VRAM_OPT"]
+tags: ["AI Systems", "Python", "FastAPI", "Ollama", "LangGraph"]
+metrics: ["QWEN2.5_7B", "SYMMETRIC_DEBATE", "SQLITE"]
 isFlagship: true
 order: 3
 ---
 
-## 01 // PROBLEM
-Standard LLM interactions are often linear and lack the critical thinking or specialization required for complex tasks. This project aimed to implement advanced multi-agent patterns (debate, supervisor/worker, reflection) to improve task accuracy and fact-checking reliability on local hardware.
+## Problem
+Single-pass LLM prompts struggle with bias, ungrounded claims, and complex multi-step synthesis. This work explores structured multi-agent patterns—symmetric debate, supervisor/worker, and reflection—engineered to run sequentially on consumer laptop hardware (8 GB VRAM via local Ollama).
 
-## 02 // ARCHITECTURE
-- **Framework:** Python-based orchestration using FastAPI.
-- **Local LLM:** Optimized for Ollama `qwen2.5:7b` to run efficiently on 8 GB VRAM.
-- **Patterns:**
-  - **Debate:** Multi-agent argumentation to reduce hallucination.
-  - **Supervisor/Worker:** Task decomposition and delegation.
-  - **Reflection:** Self-correction loops for output refinement.
-- **Persistence:** SQLite for agent memory and session history.
+## Architecture (`debate-arena` & `AIOA`)
+- **Debate Arena (`FastAPI` + `Uvicorn` + `SQLite`):**
+  - **Sequential execution:** Two advocates (`Position A` and `Position B`) and an impartial `Judge` share one Ollama `qwen2.5:7b` instance—never called in parallel due to VRAM limits.
+  - **Symmetric by construction:** Both sides use the exact same prompt template (`agents/roles.py:ADVOCATE_SYSTEM_TEMPLATE`) with randomized label assignment (`A` vs `B`) and randomized speaking order logged per debate.
+  - **Two-call Judge:** Free-form reasoning in call 1, followed by a short structured verdict extraction in call 2.
+  - **Grounding & Research:** Fetches peer-reviewed papers via Semantic Scholar (`semantic_scholar.py`) and optional DuckDuckGo snippets (`web_search.py`).
+  - **Diagnostics:** Includes `symmetry-check` (re-judges transcripts with A/B labels swapped), `judge_bias_check.py`, and `hedging_analysis.py`.
+- **AIOA Companion System:** Local Python/TUI workflow (`langgraph`, `langchain-ollama`, `textual`, `rich`, `pydantic`, `yt-dlp`, `playwright`, `beautifulsoup4`) for agentic web/media automation.
 
-## 03 // OUTCOMES
-- Identified ~60/40 topic-dependent role bias in debate scenarios.
-- Fixed synthesis drops across 5/5 entities using deterministic map-reduce patterns.
-- Built a functional PDF observability dashboard for monitoring agent reasoning.
+## What Went Wrong & Key Findings
+- Earlier asymmetric Proponent/Opponent prompts produced a **persistent 9–10/10 verdict bias** toward the Proponent regardless of the underlying topic.
+- Replacing defend/attack framing with two explicitly stated, independently framed affirmative positions eliminated that structural asymmetry.
+- Single-model sequential calls trade wall-clock speed for reliable execution within 8 GB VRAM.
 
-## 04 // EVIDENCE
-- [TODO: Agent Interaction Logs]
-- [TODO: Observability Dashboard Screenshots]
-- Repo: [Private Repository]
+## Evidence
+- API Docs (local): `POST /debates`, `GET /debates/{id}`, `POST /research`, `POST /research/debate`, `POST /research/supervisor`.
+- Repository: Private repository

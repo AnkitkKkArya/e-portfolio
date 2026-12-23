@@ -1,28 +1,29 @@
 ---
 title: "Universal Optimization Workbench"
-description: "React + FastAPI app with 9 optimizer types and plain-language parsing via Ollama."
+description: "Hybrid React + FastAPI workbench uniting PuLP/CBC, OR-Tools, SciPy, SymPy, Gemini parsing, and PaddleOCR."
 pubDate: 2026-07-20
-tags: ["Operations Research", "Software", "React", "FastAPI", "OR-Tools"]
-metrics: ["9_OPTIMIZERS", "943K_TARGET_VERIFIED"]
+tags: ["Operations Research", "React", "FastAPI", "OR-Tools", "PaddleOCR"]
+metrics: ["PULP_ORTOOLS_SCIPY", "PADDLEOCR", "GEMINI_GENAI"]
 isFlagship: true
 order: 4
 ---
 
-## 01 // PROBLEM
-Mathematical optimization tools are often inaccessible to non-experts due to complex syntax and modeling requirements. The workbench was designed to bridge this gap, allowing users to define optimization problems in plain language.
+## Problem
+Mathematical optimization tools are powerful but hard to use for non-specialists due to rigid modeling syntax. This workbench bridges plain-language problem descriptions, image-based inputs, and industrial solvers inside a single web interface.
 
-## 02 // ARCHITECTURE
-- **Frontend:** React for a responsive modeling interface.
-- **Backend:** FastAPI handling heavy computation.
-- **Optimization Engines:** Integrated 9 types (CBC/PuLP, OR-Tools, SciPy).
-- **NLP Layer:** Plain-language parsing via Ollama with Gemini fallback.
-- **Vision:** PaddleOCR for reading optimization parameters from images.
+## Architecture
+- **Frontend (`frontend/`):** React + Vite interface (`vite build`, `oxlint`) for configuring models, uploading inputs, and inspecting solver outputs.
+- **Backend (`backend/`):** FastAPI (`0.115.0`) + Uvicorn (`0.30.0`) with Pydantic (`2.7.0`) validation and `sse-starlette` (`2.1.0`) for streaming progress.
+- **Solver & Math Stack:** `pulp[cbc]`, Google `ortools` (`9.15.6755`), `scipy`, `numpy`, and `sympy` (`1.13.0`).
+- **AI & Document Ingestion:** `google-genai` (`1.0.0`) for plain-language problem parsing, `paddleocr` (`3.7.0`) + `paddlepaddle` (`3.3.1`) for reading parameters from images, plus `python-docx` and `openpyxl` for document/spreadsheet support.
 
-## 03 // OUTCOMES
-- Successfully verified regression targets: 943,000 for production planning and 38 for knapsack problems.
-- Simplified complex OR workflows into a user-friendly interface.
+## Outcomes
+- Verified solver regression targets: `943,000` (production planning) and `38` (knapsack).
+- Combines natural-language formulation, OCR extraction, and exact mathematical optimization behind one API.
 
-## 04 // EVIDENCE
-- [TODO: Optimization Result Visualizations]
-- [TODO: NLP Parsing Video Demo]
-- Repo: [Private Repository]
+## Trade-Offs & Deployment Constraints
+- Heavy Python dependencies (`paddlepaddle`, `paddleocr`, `ortools`) make the backend incompatible with serverless hosts like Vercel; recommended deployment is **hybrid** (Vercel for `frontend/` + containerized Railway/Render/Hugging Face Spaces for `backend/`).
+
+## Evidence
+- Repository: Private repository
+- `[TODO: Add screenshots of solver output and OCR parsing flow]`
