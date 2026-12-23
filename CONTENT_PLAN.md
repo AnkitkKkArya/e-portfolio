@@ -7,7 +7,7 @@
 - **Public Links:**
   - LinkedIn: https://www.linkedin.com/in/ankit-kumar-arya-069b27239/
   - GitHub: https://github.com/AnkitkKkArya?tab=repositories (Public repo: https://github.com/AnkitkKkArya/blockchain-network-sim)
-  - Email / Phone: `[TODO: confirm public email; keep phone number private]`
+  - Email / Phone: `ankitarya2301@gmail.com` (phone number kept private)
 
 ## 2. Sitemap
 - `/` — Home (positioning hero, terminal/status strip, 5 flagship project cards, credentials snapshot, CTA)

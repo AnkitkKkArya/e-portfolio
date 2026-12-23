@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { Mail, Linkedin, Github, Terminal, AlertCircle } from 'lucide-astro';
+import { Mail, Linkedin, Github, Copy, Check } from 'lucide-astro';
 ---
 
 <BaseLayout>
@@ -61,19 +61,29 @@ import { Mail, Linkedin, Github, Terminal, AlertCircle } from 'lucide-astro';
       </a>
 
       <!-- Email Card -->
-      <div class="p-8 bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg space-y-4">
+      <div class="spotlight-card p-8 bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg space-y-4">
         <div class="p-3 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] w-fit text-[var(--color-accent-primary)]">
           <Mail class="w-6 h-6" />
         </div>
-        <div class="space-y-2">
+        <div class="space-y-3">
           <div class="font-mono text-xs text-[var(--color-accent-signal)]">// direct_communication</div>
           <h2 class="text-xl font-bold text-[var(--color-text-primary)]">Electronic Mail</h2>
-          <div class="pt-1">
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-accent-warn)]">
-              <AlertCircle class="w-3.5 h-3.5" />
-              <span>[TODO: confirm public email]</span>
-            </div>
-          </div>
+          <a
+            href="mailto:ankitarya2301@gmail.com"
+            class="block font-mono text-sm text-[var(--color-accent-primary)] hover:underline break-all"
+          >
+            ankitarya2301@gmail.com
+          </a>
+          <button
+            id="copy-email-btn"
+            type="button"
+            data-email="ankitarya2301@gmail.com"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-primary)] hover:border-[var(--color-accent-primary)]/50 transition-colors cursor-pointer"
+          >
+            <Copy class="w-3.5 h-3.5 copy-icon" />
+            <Check class="w-3.5 h-3.5 check-icon hidden text-[var(--color-accent-signal)]" />
+            <span class="copy-label">copy email</span>
+          </button>
           <p class="text-xs text-[var(--color-text-muted)] pt-1">Phone number kept private per privacy guidelines.</p>
         </div>
       </div>
@@ -90,4 +100,30 @@ import { Mail, Linkedin, Github, Terminal, AlertCircle } from 'lucide-astro';
       </div>
     </div>
   </div>
+
+  <script>
+    const copyBtn = document.getElementById('copy-email-btn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const email = copyBtn.getAttribute('data-email') || '';
+        try {
+          await navigator.clipboard.writeText(email);
+          const label = copyBtn.querySelector('.copy-label');
+          const copyIcon = copyBtn.querySelector('.copy-icon');
+          const checkIcon = copyBtn.querySelector('.check-icon');
+          if (label) label.textContent = 'copied ✓';
+          copyIcon?.classList.add('hidden');
+          checkIcon?.classList.remove('hidden');
+          setTimeout(() => {
+            if (label) label.textContent = 'copy email';
+            copyIcon?.classList.remove('hidden');
+            checkIcon?.classList.add('hidden');
+          }, 2000);
+        } catch {
+          const label = copyBtn.querySelector('.copy-label');
+          if (label) label.textContent = 'copy failed';
+        }
+      });
+    }
+  </script>
 </BaseLayout>

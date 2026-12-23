@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { BookOpen, FileText, Award, CheckCircle2 } from 'lucide-astro';
+import { Award } from 'lucide-astro';
 ---
 
 <BaseLayout>
@@ -48,14 +48,25 @@ import { BookOpen, FileText, Award, CheckCircle2 } from 'lucide-astro';
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div class="lg:col-span-2 space-y-4 text-[var(--color-text-secondary)] leading-relaxed">
             <p>
-              Designed and evaluated an advanced bi-layer scaffold combining 210 nm nanofiber technology with hydrogel matrices functionalized with natural extracts (Aloe Vera and Mango Leaf extracts).
+              Designed and synthesized a herbal-integrated <strong class="text-[var(--color-text-primary)]">bi-layer wound-healing scaffold</strong> (MTN-400B, supervised by Prof. Debrupa Lahiri, Dept. of Metallurgical &amp; Materials Engineering, IIT Roorkee) combining electrospun <strong class="text-[var(--color-text-primary)]">PCL–Collagen–Aloe Vera (PCL-Col-AV)</strong> nanofibers (~210 nm) with a <strong class="text-[var(--color-text-primary)]">Mango Leaf Extract–Gelatin–Collagen (MLE-Gel-Col)</strong> hydrogel layer.
             </p>
             <p>
-              Conducted exhaustive materials characterization through 10+ analytical tests including Scanning Electron Microscopy (SEM), Fourier-Transform Infrared Spectroscopy (FTIR), MTT cell viability assays, and UV-Vis spectroscopy.
+              Evaluated across a comprehensive characterization suite: SEM microstructure &amp; fiber-diameter distribution, FTIR functional-group verification (O–H, C=O, N–H, C–H bands), water contact angle wettability, tensile &amp; compressive mechanical testing, swelling kinetics, biodegradation, UV-Vis release profiling, and MTT biocompatibility assays (570 nm formazan absorbance).
+            </p>
+            <p class="text-sm border-l-2 border-[var(--color-accent-primary)]/50 pl-4">
+              <strong class="text-[var(--color-text-primary)]">Key Conclusion:</strong> Aloe Vera increased solution conductivity during electrospinning, yielding finer nanofibers (~12.5% diameter reduction), while MLE boosted hydrogel porosity and hydrophilicity. The resulting trade-off—slightly lower tensile/compressive strength due to higher porosity and water uptake—improved wettability and bioactive release suitability for chronic wound regeneration.
             </p>
           </div>
           <div class="space-y-3 font-mono text-xs bg-[var(--color-bg-elevated)] p-4 rounded border border-[var(--color-border-subtle)]">
             <div class="text-[var(--color-text-primary)] font-semibold border-b border-[var(--color-border-subtle)] pb-2">// QUANTITATIVE_FINDINGS</div>
+            <div class="flex justify-between py-1">
+              <span class="text-[var(--color-text-secondary)]">Nanofiber Layer:</span>
+              <span class="text-[var(--color-accent-primary)]">PCL-Col-AV (~210 nm)</span>
+            </div>
+            <div class="flex justify-between py-1">
+              <span class="text-[var(--color-text-secondary)]">Hydrogel Layer:</span>
+              <span class="text-[var(--color-accent-primary)]">MLE-Gel-Col</span>
+            </div>
             <div class="flex justify-between py-1">
               <span class="text-[var(--color-text-secondary)]">Fiber Reduction:</span>
               <span class="text-[var(--color-accent-primary)]">~12.5% diameter drop</span>
@@ -69,8 +80,8 @@ import { BookOpen, FileText, Award, CheckCircle2 } from 'lucide-astro';
               <span class="text-[var(--color-accent-primary)]">95° &rarr; 75°</span>
             </div>
             <div class="flex justify-between py-1 border-t border-[var(--color-border-subtle)]/50 pt-2">
-              <span class="text-[var(--color-text-secondary)]">Testing Suite:</span>
-              <span class="text-[var(--color-accent-signal)]">10+ Verified Tests</span>
+              <span class="text-[var(--color-text-secondary)]">Characterization:</span>
+              <span class="text-[var(--color-accent-signal)]">SEM, FTIR, MTT, UV-Vis</span>
             </div>
           </div>
         </div>

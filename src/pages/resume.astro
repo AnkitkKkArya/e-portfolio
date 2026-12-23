@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { FileText, Download, ExternalLink, AlertCircle } from 'lucide-astro';
+import { FileText, Download, ExternalLink } from 'lucide-astro';
 ---
 
 <BaseLayout>
@@ -37,7 +37,15 @@ import { FileText, Download, ExternalLink, AlertCircle } from 'lucide-astro';
           </div>
         </div>
 
-        <div class="flex items-center gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href="/documents/Ankit_Kumar_Arya_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-primary)] hover:border-[var(--color-accent-primary)]/40 transition-colors"
+          >
+            Open in New Tab <ExternalLink class="w-3.5 h-3.5" />
+          </a>
           <a
             href="/documents/Ankit_Kumar_Arya_Resume.pdf"
             download
@@ -48,29 +56,35 @@ import { FileText, Download, ExternalLink, AlertCircle } from 'lucide-astro';
         </div>
       </div>
 
-      <!-- PDF Viewer Placeholder / Embed -->
-      <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg p-8 space-y-6 text-center">
-        <div class="p-4 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] inline-flex items-center gap-2 font-mono text-xs text-[var(--color-accent-warn)]">
-          <AlertCircle class="w-4 h-4" />
-          <span>[TODO: place final PDF at public/documents/Ankit_Kumar_Arya_Resume.pdf]</span>
-        </div>
-
-        <!-- Embedded object / iframe fallback -->
-        <div class="w-full h-[600px] border border-[var(--color-border-subtle)] rounded bg-[var(--color-bg-elevated)] flex flex-col items-center justify-center p-6 space-y-4">
-          <FileText class="w-16 h-16 text-[var(--color-text-muted)] animate-pulse" />
-          <div class="font-mono text-sm text-[var(--color-text-primary)]">Embedded PDF Viewer Preview</div>
-          <p class="font-mono text-xs text-[var(--color-text-secondary)] max-w-md">
-            Once <code class="text-[var(--color-accent-primary)]">Ankit_Kumar_Arya_Resume.pdf</code> is placed in <code class="text-[var(--color-accent-primary)]">public/documents/</code>, the interactive PDF viewer will render automatically.
-          </p>
-          <a
-            href="/documents/Ankit_Kumar_Arya_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-primary)] hover:border-[var(--color-accent-primary)]/40 transition-colors"
+      <!-- Embedded PDF Viewer -->
+      <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg overflow-hidden">
+        <object
+          data="/documents/Ankit_Kumar_Arya_Resume.pdf#view=FitH"
+          type="application/pdf"
+          class="w-full h-[780px] sm:h-[900px] bg-[var(--color-bg-elevated)]"
+          aria-label="Ankit Kumar Arya Resume PDF Preview"
+        >
+          <iframe
+            src="/documents/Ankit_Kumar_Arya_Resume.pdf#view=FitH"
+            class="w-full h-[780px] sm:h-[900px] border-0 bg-[var(--color-bg-elevated)]"
+            title="Ankit Kumar Arya Resume PDF Preview"
           >
-            Open Raw PDF <ExternalLink class="w-3.5 h-3.5" />
-          </a>
-        </div>
+            <div class="flex flex-col items-center justify-center p-12 text-center space-y-4">
+              <FileText class="w-12 h-12 text-[var(--color-text-muted)]" />
+              <p class="font-mono text-sm text-[var(--color-text-secondary)]">
+                Your browser cannot display the embedded PDF preview.
+              </p>
+              <a
+                href="/documents/Ankit_Kumar_Arya_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[var(--color-accent-primary)] text-[var(--color-bg-base)] font-mono text-xs font-semibold"
+              >
+                Open Raw PDF <ExternalLink class="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </iframe>
+        </object>
       </div>
     </div>
   </div>

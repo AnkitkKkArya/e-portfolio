@@ -14,20 +14,20 @@ const flagshipProjects = (await getCollection('projects'))
     <!-- Hero Terminal Strip -->
     <div class="mb-8 inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-secondary)]">
       <span class="w-2 h-2 rounded-full bg-[var(--color-accent-signal)] animate-pulse"></span>
-      <span>ankit@iimr:~$ whoami --role=ops-ai-hybrid</span>
+      <span class="typewriter-cmd">ankit@iimr:~$ whoami --role=ops-ai-hybrid</span><span class="cursor-blink" aria-hidden="true"></span>
     </div>
 
     <!-- Main Hero -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-24">
       <div class="lg:col-span-8 space-y-6">
-        <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-[var(--color-text-primary)]">
+        <h1 class="hero-stagger-1 text-4xl sm:text-6xl font-bold tracking-tight text-[var(--color-text-primary)]">
           Operations, Strategy <span class="text-[var(--color-accent-primary)]">&times;</span> Applied AI.
         </h1>
-        <p class="text-lg sm:text-xl text-[var(--color-text-secondary)] max-w-2xl leading-relaxed">
+        <p class="hero-stagger-2 text-lg sm:text-xl text-[var(--color-text-secondary)] max-w-2xl leading-relaxed">
           MBA Candidate at <strong class="text-[var(--color-text-primary)]">IIM Raipur</strong> & B.Tech from <strong class="text-[var(--color-text-primary)]">IIT Roorkee</strong>. Designing governance frameworks, scaling enterprise strategies, and building production-grade optimization & AI systems.
         </p>
 
-        <div class="flex flex-wrap gap-4 pt-4">
+        <div class="hero-stagger-3 flex flex-wrap gap-4 pt-4">
           <a
             href="/projects"
             class="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[var(--color-accent-primary)] text-[var(--color-bg-base)] font-semibold font-mono text-sm hover:opacity-90 transition-opacity"
@@ -44,7 +44,7 @@ const flagshipProjects = (await getCollection('projects'))
       </div>
 
       <!-- Quick Stats Card -->
-      <div class="lg:col-span-4 bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg p-6 space-y-6">
+      <div class="spotlight-card hero-stagger-3 lg:col-span-4 bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg p-6 space-y-6">
         <div class="flex items-center justify-between border-b border-[var(--color-border-subtle)] pb-4 font-mono text-xs text-[var(--color-text-muted)]">
           <span>SYSTEM_SUMMARY</span>
           <span class="text-[var(--color-accent-signal)]">ONLINE</span>

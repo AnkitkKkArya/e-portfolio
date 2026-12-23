@@ -13,7 +13,7 @@ const { title, description, tags, metrics, slug, isFlagship } = Astro.props;
 
 <a 
   href={`/projects/${slug}`}
-  class={`group block bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg overflow-hidden transition-all duration-300 hover:border-[var(--color-accent-primary)]/40 hover:shadow-[0_0_20px_rgba(0,229,255,0.05)] ${isFlagship ? 'p-6 sm:p-8' : 'p-5'}`}
+  class={`spotlight-card reveal group block bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg overflow-hidden ${isFlagship ? 'p-6 sm:p-8' : 'p-5'}`}
 >
   <div class="flex flex-col h-full space-y-4">
     <div class="flex items-center justify-between">

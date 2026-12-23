@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { Wrench, Award, ExternalLink, CheckCircle2 } from 'lucide-astro';
+import { ExternalLink, CheckCircle2 } from 'lucide-astro';
 
 const certifications = [
   {
@@ -9,7 +9,8 @@ const certifications = [
     date: "August 13, 2025",
     id: "72cf8fe25219",
     category: "Operations & Quality",
-    url: null
+    url: null,
+    thumb: "/images/certs/lssgb-gt.png"
   },
   {
     title: "Certified ScrumMaster® (CSM)",
@@ -17,7 +18,8 @@ const certifications = [
     date: "September 05, 2025 (Active through Sep 2027)",
     id: "001781130",
     category: "Agile & Project Management",
-    url: null
+    url: null,
+    thumb: "/images/certs/csm-scrum-alliance.png"
   },
   {
     title: "Microsoft Power BI Desktop for Business Intelligence",
@@ -25,7 +27,8 @@ const certifications = [
     date: "August 26, 2025",
     id: "UC-9a8387ab-4d89-4de2-95c5-bede2d2eb123",
     category: "Analytics & BI",
-    url: "https://ude.my/UC-9a8387ab-4d89-4de2-95c5-bede2d2eb123"
+    url: "https://ude.my/UC-9a8387ab-4d89-4de2-95c5-bede2d2eb123",
+    thumb: "/images/certs/power-bi-udemy.png"
   },
   {
     title: "Learn Microsoft Excel + AI: Go From Beginner to Expert Fast",
@@ -33,7 +36,8 @@ const certifications = [
     date: "August 26, 2025",
     id: "UC-96ad01da-d045-42c8-be43-d517837d6afa",
     category: "Data & AI Tools",
-    url: "https://ude.my/UC-96ad01da-d045-42c8-be43-d517837d6afa"
+    url: "https://ude.my/UC-96ad01da-d045-42c8-be43-d517837d6afa",
+    thumb: "/images/certs/excel-ai-udemy.png"
   },
   {
     title: "Agile Project Management",
@@ -41,7 +45,8 @@ const certifications = [
     date: "December 14, 2023",
     id: "2Y26982RMKBV",
     category: "Agile & Project Management",
-    url: "https://coursera.org/verify/2Y26982RMKBV"
+    url: "https://coursera.org/verify/2Y26982RMKBV",
+    thumb: "/images/certs/agile-google.png"
   },
   {
     title: "BCG Climate & Sustainability Job Simulation",
@@ -49,7 +54,8 @@ const certifications = [
     date: "August 9, 2025",
     id: "u2ePJMuNxuSd9pJgB",
     category: "Sustainability & Strategy",
-    url: null
+    url: null,
+    thumb: "/images/certs/bcg-climate.png"
   },
   {
     title: "Skilled Sapiens Growth & Strategy Consultant Intern (Live Project)",
@@ -57,7 +63,8 @@ const certifications = [
     date: "August 20, 2025 (July 20 – Aug 20, 2025)",
     id: "SS-LP-JA-07-844",
     category: "Consulting & Growth",
-    url: null
+    url: null,
+    thumb: "/images/certs/skilled-sapiens.png"
   }
 ];
 ---
@@ -177,38 +184,64 @@ const certifications = [
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         {certifications.map((cert) => (
-          <div class="p-6 bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg space-y-4 flex flex-col justify-between hover:border-[var(--color-accent-primary)]/40 transition-colors">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between font-mono text-xs">
-                <span class="px-2 py-1 rounded bg-[var(--color-bg-elevated)] text-[var(--color-accent-primary)] border border-[var(--color-border-subtle)]">
-                  {cert.category}
-                </span>
-                <span class="text-[var(--color-text-muted)]">{cert.date}</span>
+          <div class="spotlight-card reveal p-6 bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg space-y-4 flex flex-col justify-between hover:border-[var(--color-accent-primary)]/40 transition-colors">
+            <div class="space-y-4">
+              <a
+                href={cert.thumb}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block overflow-hidden rounded border border-[var(--color-border-subtle)] bg-[var(--color-bg-elevated)] group/thumb"
+                title={`View full certificate: ${cert.title}`}
+              >
+                <img
+                  src={cert.thumb}
+                  alt={`${cert.title} certificate issued by ${cert.issuer}`}
+                  loading="lazy"
+                  class="w-full h-44 object-cover object-top transition-transform duration-300 group-hover/thumb:scale-105"
+                />
+              </a>
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2 font-mono text-xs">
+                  <span class="px-2 py-1 rounded bg-[var(--color-bg-elevated)] text-[var(--color-accent-primary)] border border-[var(--color-border-subtle)]">
+                    {cert.category}
+                  </span>
+                  <span class="text-[var(--color-text-muted)] text-right">{cert.date}</span>
+                </div>
+                <h3 class="text-lg font-bold text-[var(--color-text-primary)] tracking-tight">
+                  {cert.title}
+                </h3>
+                <p class="text-sm text-[var(--color-text-secondary)]">
+                  Issuer: <strong class="text-[var(--color-text-primary)]">{cert.issuer}</strong>
+                </p>
               </div>
-              <h3 class="text-lg font-bold text-[var(--color-text-primary)] tracking-tight">
-                {cert.title}
-              </h3>
-              <p class="text-sm text-[var(--color-text-secondary)]">
-                Issuer: <strong class="text-[var(--color-text-primary)]">{cert.issuer}</strong>
-              </p>
             </div>
 
-            <div class="pt-4 border-t border-[var(--color-border-subtle)] flex items-center justify-between font-mono text-xs">
-              <span class="text-[var(--color-text-muted)]">ID: {cert.id}</span>
-              {cert.url ? (
+            <div class="pt-4 border-t border-[var(--color-border-subtle)] flex items-center justify-between gap-3 font-mono text-xs">
+              <span class="text-[var(--color-text-muted)] truncate">ID: {cert.id}</span>
+              <div class="flex items-center gap-3 flex-shrink-0">
                 <a
-                  href={cert.url}
+                  href={cert.thumb}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 text-[var(--color-accent-primary)] hover:underline"
+                  class="text-[var(--color-text-secondary)] hover:text-[var(--color-accent-primary)] transition-colors"
                 >
-                  Verify <ExternalLink class="w-3.5 h-3.5" />
+                  Full View
                 </a>
-              ) : (
-                <span class="text-[var(--color-accent-signal)] flex items-center gap-1">
-                  <CheckCircle2 class="w-3.5 h-3.5" /> Verified Record
-                </span>
-              )}
+                {cert.url ? (
+                  <a
+                    href={cert.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-[var(--color-accent-primary)] hover:underline"
+                  >
+                    Verify <ExternalLink class="w-3.5 h-3.5" />
+                  </a>
+                ) : (
+                  <span class="text-[var(--color-accent-signal)] flex items-center gap-1">
+                    <CheckCircle2 class="w-3.5 h-3.5" /> Verified
+                  </span>
+                )}
+              </div>
             </div>
           </div>
         ))}
