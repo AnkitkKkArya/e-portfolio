@@ -1,153 +1,110 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { Award } from 'lucide-astro';
 ---
 
-<BaseLayout>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-    <!-- Terminal Breadcrumb -->
-    <div class="mb-8 inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-secondary)]">
-      <span class="w-2 h-2 rounded-full bg-[var(--color-accent-primary)]"></span>
-      <span>ankit@iimr:~$ cat research/publications.log</span>
-    </div>
-
-    <!-- Header Section -->
-    <div class="space-y-4 mb-16">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest">
-        <span>05_research</span>
-      </div>
-      <h1 class="text-4xl sm:text-5xl font-bold text-[var(--color-text-primary)] tracking-tight">
-        Academic & <span class="text-[var(--color-accent-primary)]">Research</span>
+<BaseLayout title="Research — Ankit Kumar Arya">
+  <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+    <header class="max-w-2xl space-y-4 mb-16">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#5C6470]">Research</p>
+      <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F4F6F8]">
+        Academic work &amp; cases
       </h1>
-      <p class="text-[var(--color-text-secondary)] max-w-3xl text-lg leading-relaxed">
-        Empirical investigations, materials science innovation, market research, and graduate coursework case analyses.
+      <p class="text-[#949BA8] text-lg leading-relaxed">
+        Materials science research, historical market analysis, and graduate coursework deliverables.
       </p>
-    </div>
+    </header>
 
-    <!-- Main Sections -->
-    <div class="space-y-12">
-      <!-- 01. B.Tech Major Project -->
-      <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg p-6 sm:p-8 space-y-6">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--color-border-subtle)] pb-6">
-          <div class="space-y-2">
-            <div class="flex items-center gap-2 font-mono text-xs text-[var(--color-accent-signal)]">
-              <span>01 // MATERIALS_SCIENCE &amp; BIOMEDICAL</span>
-              <span>•</span>
-              <span class="text-[var(--color-text-muted)]">IIT Roorkee (B.Tech Project)</span>
-            </div>
-            <h2 class="text-2xl font-bold text-[var(--color-text-primary)] tracking-tight">
-              Innovative Strategies for Enhanced Wound Healing
-            </h2>
-          </div>
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-accent-primary)]">
-            <Award class="w-4 h-4" />
-            <span>Grade 10 &amp; Best Project Award</span>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div class="lg:col-span-2 space-y-4 text-[var(--color-text-secondary)] leading-relaxed">
-            <p>
-              Designed and synthesized a herbal-integrated <strong class="text-[var(--color-text-primary)]">bi-layer wound-healing scaffold</strong> (MTN-400B, supervised by Prof. Debrupa Lahiri, Dept. of Metallurgical &amp; Materials Engineering, IIT Roorkee) combining electrospun <strong class="text-[var(--color-text-primary)]">PCL–Collagen–Aloe Vera (PCL-Col-AV)</strong> nanofibers (~210 nm) with a <strong class="text-[var(--color-text-primary)]">Mango Leaf Extract–Gelatin–Collagen (MLE-Gel-Col)</strong> hydrogel layer.
-            </p>
-            <p>
-              Evaluated across a comprehensive characterization suite: SEM microstructure &amp; fiber-diameter distribution, FTIR functional-group verification (O–H, C=O, N–H, C–H bands), water contact angle wettability, tensile &amp; compressive mechanical testing, swelling kinetics, biodegradation, UV-Vis release profiling, and MTT biocompatibility assays (570 nm formazan absorbance).
-            </p>
-            <p class="text-sm border-l-2 border-[var(--color-accent-primary)]/50 pl-4">
-              <strong class="text-[var(--color-text-primary)]">Key Conclusion:</strong> Aloe Vera increased solution conductivity during electrospinning, yielding finer nanofibers (~12.5% diameter reduction), while MLE boosted hydrogel porosity and hydrophilicity. The resulting trade-off—slightly lower tensile/compressive strength due to higher porosity and water uptake—improved wettability and bioactive release suitability for chronic wound regeneration.
-            </p>
-          </div>
-          <div class="space-y-3 font-mono text-xs bg-[var(--color-bg-elevated)] p-4 rounded border border-[var(--color-border-subtle)]">
-            <div class="text-[var(--color-text-primary)] font-semibold border-b border-[var(--color-border-subtle)] pb-2">// QUANTITATIVE_FINDINGS</div>
-            <div class="flex justify-between py-1">
-              <span class="text-[var(--color-text-secondary)]">Nanofiber Layer:</span>
-              <span class="text-[var(--color-accent-primary)]">PCL-Col-AV (~210 nm)</span>
-            </div>
-            <div class="flex justify-between py-1">
-              <span class="text-[var(--color-text-secondary)]">Hydrogel Layer:</span>
-              <span class="text-[var(--color-accent-primary)]">MLE-Gel-Col</span>
-            </div>
-            <div class="flex justify-between py-1">
-              <span class="text-[var(--color-text-secondary)]">Fiber Reduction:</span>
-              <span class="text-[var(--color-accent-primary)]">~12.5% diameter drop</span>
-            </div>
-            <div class="flex justify-between py-1">
-              <span class="text-[var(--color-text-secondary)]">Aloe Contact Angle:</span>
-              <span class="text-[var(--color-accent-primary)]">100° &rarr; 80°</span>
-            </div>
-            <div class="flex justify-between py-1">
-              <span class="text-[var(--color-text-secondary)]">Mango Contact Angle:</span>
-              <span class="text-[var(--color-accent-primary)]">95° &rarr; 75°</span>
-            </div>
-            <div class="flex justify-between py-1 border-t border-[var(--color-border-subtle)]/50 pt-2">
-              <span class="text-[var(--color-text-secondary)]">Characterization:</span>
-              <span class="text-[var(--color-accent-signal)]">SEM, FTIR, MTT, UV-Vis</span>
-            </div>
-          </div>
-        </div>
+    <!-- Wound Healing BTP -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 py-12 border-t border-b border-white/[0.08]">
+      <div class="lg:col-span-4 space-y-2">
+        <div class="font-mono text-[11px] uppercase tracking-wider text-[#5C6470]">B.Tech Project · IIT Roorkee</div>
+        <h2 class="text-2xl font-semibold tracking-[-0.02em] text-[#F4F6F8]">
+          Innovative Strategies for Enhanced Wound Healing
+        </h2>
+        <p class="text-sm text-[#949BA8]">Grade 10 &amp; Best Project Award</p>
+        <p class="text-xs text-[#5C6470]">Prof. Debrupa Lahiri · MTN-400B</p>
       </div>
 
-      <!-- 02. Gold & Silver Markets -->
-      <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg p-6 sm:p-8 space-y-6">
-        <div class="border-b border-[var(--color-border-subtle)] pb-6 space-y-2">
-          <div class="font-mono text-xs text-[var(--color-accent-signal)]">02 // ECONOMETRIC_RESEARCH</div>
-          <h2 class="text-2xl font-bold text-[var(--color-text-primary)] tracking-tight">
-            Gold &amp; Silver Markets Across Centuries
-          </h2>
+      <div class="lg:col-span-8 space-y-6">
+        <div class="space-y-4 text-[#949BA8] leading-relaxed max-w-[65ch]">
+          <p>
+            Designed and synthesized a herbal-integrated <strong class="text-[#F4F6F8] font-medium">bi-layer wound-healing scaffold</strong> combining electrospun <strong class="text-[#F4F6F8] font-medium">PCL–Collagen–Aloe Vera (PCL-Col-AV)</strong> nanofibers (~210 nm) with a <strong class="text-[#F4F6F8] font-medium">Mango Leaf Extract–Gelatin–Collagen (MLE-Gel-Col)</strong> hydrogel layer.
+          </p>
+          <p>
+            Evaluated across SEM microstructure &amp; fiber-diameter distribution, FTIR functional-group verification (O–H, C=O, N–H, C–H), water contact angle wettability, tensile and compressive testing, swelling kinetics, biodegradation, UV-Vis release profiling, and MTT biocompatibility assays (570 nm formazan absorbance).
+          </p>
+          <p class="text-sm border-l border-white/20 pl-4">
+            Aloe Vera increased solution conductivity during electrospinning, yielding finer nanofibers (~12.5% diameter reduction), while MLE boosted hydrogel porosity and hydrophilicity—improving wettability and bioactive release suitability for chronic wound regeneration.
+          </p>
         </div>
-        <p class="text-[var(--color-text-secondary)] leading-relaxed">
-          Conducted longitudinal market research tracing the macroeconomic behavior, purchasing power parity, and valuation dynamics of precious metals across centuries, utilizing historical datasets from Measuring Worth and Jastram's seminal work <em>The Golden Constant</em>.
+
+        <dl class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-4 border-t border-white/[0.08] text-sm">
+          <div>
+            <dt class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] mb-1">Fiber Reduction</dt>
+            <dd class="text-[#F4F6F8]">~12.5%</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] mb-1">Aloe Contact Angle</dt>
+            <dd class="text-[#F4F6F8]">100° → 80°</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] mb-1">MLE Contact Angle</dt>
+            <dd class="text-[#F4F6F8]">95° → 75°</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] mb-1">Tests</dt>
+            <dd class="text-[#F4F6F8]">10+ Verified</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Gold & Silver -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 py-12 border-b border-white/[0.08]">
+      <div class="lg:col-span-4 space-y-2">
+        <div class="font-mono text-[11px] uppercase tracking-wider text-[#5C6470]">Longitudinal Research</div>
+        <h2 class="text-2xl font-semibold tracking-[-0.02em] text-[#F4F6F8]">
+          Gold &amp; Silver Markets Across Centuries
+        </h2>
+      </div>
+      <div class="lg:col-span-8 text-[#949BA8] leading-relaxed max-w-[65ch]">
+        <p>
+          Traced macroeconomic behavior, purchasing power parity, and valuation dynamics of precious metals across centuries using historical datasets from Measuring Worth and Jastram's <em>The Golden Constant</em>.
         </p>
       </div>
+    </section>
 
-      <!-- 03. Business Cases & Coursework -->
-      <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg p-6 sm:p-8 space-y-6">
-        <div class="border-b border-[var(--color-border-subtle)] pb-6 space-y-2">
-          <div class="font-mono text-xs text-[var(--color-accent-signal)]">03 // STRATEGY_&amp;_COURSEWORK_ARCHIVE</div>
-          <h2 class="text-2xl font-bold text-[var(--color-text-primary)] tracking-tight">
-            Business Cases &amp; Strategic Coursework
-          </h2>
-          <p class="text-sm text-[var(--color-text-secondary)]">Selected reports, financial simulations, and analytical case deliverables produced during MBA &amp; engineering coursework.</p>
+    <!-- Business Cases & Coursework -->
+    <section class="pt-12">
+      <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5C6470] pb-6 border-b border-white/[0.08]">
+        Business Cases &amp; Coursework
+      </div>
+      <div class="divide-y divide-white/[0.08]">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 py-6">
+          <div class="md:col-span-4 font-medium text-[#F4F6F8]">Sales Supervision &amp; Control (SDM)</div>
+          <div class="md:col-span-8 text-sm text-[#949BA8]">478-page draft report profiling 11 companies under Dr. Sanjeev Prashar.</div>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 font-sans">
-          <div class="p-4 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] space-y-2">
-            <div class="font-mono text-xs text-[var(--color-accent-primary)]">Sales Supervision &amp; Control</div>
-            <h3 class="font-bold text-[var(--color-text-primary)] text-sm">SDM Comprehensive Report (478-page draft)</h3>
-            <p class="text-xs text-[var(--color-text-secondary)]">Analyzed 11 company profiles under guidance of Dr. Sanjeev Prashar, evaluating supervisory frameworks and channel control.</p>
-          </div>
-
-          <div class="p-4 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] space-y-2">
-            <div class="font-mono text-xs text-[var(--color-accent-primary)]">Nobel llac (HBS 9-519-067)</div>
-            <h3 class="font-bold text-[var(--color-text-primary)] text-sm">Financial Models &amp; Compensation Design</h3>
-            <p class="text-xs text-[var(--color-text-secondary)]">Developed comprehensive financial models and evaluated tiered executive compensation structures.</p>
-          </div>
-
-          <div class="p-4 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] space-y-2">
-            <div class="font-mono text-xs text-[var(--color-accent-primary)]">Weikang Pharmaceutical (Ivey 9B16A059)</div>
-            <h3 class="font-bold text-[var(--color-text-primary)] text-sm">Channel Conflict Resolution Plan</h3>
-            <p class="text-xs text-[var(--color-text-secondary)]">Formulated strategic distributor alignment and pricing governance to resolve channel friction.</p>
-          </div>
-
-          <div class="p-4 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] space-y-2">
-            <div class="font-mono text-xs text-[var(--color-accent-primary)]">Fortune Rice (AWL Agri Business)</div>
-            <h3 class="font-bold text-[var(--color-text-primary)] text-sm">Market Share Expansion Strategy</h3>
-            <p class="text-xs text-[var(--color-text-secondary)]">Authored a 12-slide strategic blueprint to double regional market share over a 3-year horizon.</p>
-          </div>
-
-          <div class="p-4 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] space-y-2">
-            <div class="font-mono text-xs text-[var(--color-accent-primary)]">K-12 Growth &amp; Marketing Strategy</div>
-            <h3 class="font-bold text-[var(--color-text-primary)] text-sm">Institutional Expansion Plan</h3>
-            <p class="text-xs text-[var(--color-text-secondary)]">Designed a 12-month GTM strategy targeting 60 Tier 1–3 schools with a 3.74 Cr Year 1 revenue model (7,000+ students).</p>
-          </div>
-
-          <div class="p-4 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] space-y-2">
-            <div class="font-mono text-xs text-[var(--color-accent-primary)]">Advanced Analytics Coursework</div>
-            <h3 class="font-bold text-[var(--color-text-primary)] text-sm">Operations Research &amp; ML Modeling</h3>
-            <p class="text-xs text-[var(--color-text-secondary)]">Container revenue management &amp; crew scheduling (Excel Solver), laptop price regression (R), German Credit classification, and QLoRA fine-tuning experiments.</p>
-          </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 py-6">
+          <div class="md:col-span-4 font-medium text-[#F4F6F8]">Nobel llac (HBS 9-519-067)</div>
+          <div class="md:col-span-8 text-sm text-[#949BA8]">Financial models and tiered compensation structure design.</div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 py-6">
+          <div class="md:col-span-4 font-medium text-[#F4F6F8]">Weikang Pharmaceutical (Ivey 9B16A059)</div>
+          <div class="md:col-span-8 text-sm text-[#949BA8]">Distributor alignment and pricing governance to resolve channel conflict.</div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 py-6">
+          <div class="md:col-span-4 font-medium text-[#F4F6F8]">Fortune Rice (AWL Agri Business)</div>
+          <div class="md:col-span-8 text-sm text-[#949BA8]">12-slide strategic blueprint to double market share over 3 years.</div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 py-6">
+          <div class="md:col-span-4 font-medium text-[#F4F6F8]">K-12 Growth &amp; Marketing Strategy</div>
+          <div class="md:col-span-8 text-sm text-[#949BA8]">12-month GTM plan for 60 Tier 1–3 schools with a 3.74 Cr Year 1 revenue model (7,000+ students).</div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 py-6">
+          <div class="md:col-span-4 font-medium text-[#F4F6F8]">Analytics Coursework</div>
+          <div class="md:col-span-8 text-sm text-[#949BA8]">Container revenue management &amp; crew scheduling (Excel Solver), laptop price regression (R), German Credit classification, Tableau dashboards, and QLoRA fine-tuning experiments.</div>
         </div>
       </div>
-    </div>
+    </section>
   </div>
 </BaseLayout>

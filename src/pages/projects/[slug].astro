@@ -4,7 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
-  return projects.map(project => ({
+  return projects.map((project) => ({
     params: { slug: project.id },
     props: { project },
   }));
@@ -15,84 +15,105 @@ const { Content } = await render(project);
 const { title, description, tags, metrics, liveUrl, repoUrl } = project.data;
 ---
 
-<BaseLayout>
-  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-    <!-- Header -->
-    <header class="space-y-8 mb-16">
-      <a href="/projects" class="font-mono text-xs text-[var(--color-accent-primary)] hover:underline">
-        ← BACK_TO_PROJECTS
-      </a>
-      
-      <div class="space-y-4">
-        <div class="flex flex-wrap gap-2">
-          {tags.map(tag => (
-            <span class="font-mono text-[10px] uppercase tracking-wider text-[var(--color-accent-primary)] bg-[var(--color-accent-primary)]/5 px-2 py-0.5 rounded border border-[var(--color-accent-primary)]/20">
-              {tag}
-            </span>
-          ))}
-        </div>
-        <h1 class="text-4xl sm:text-6xl font-bold text-[var(--color-text-primary)] tracking-tight">
-          {title}
-        </h1>
-        <p class="text-xl text-[var(--color-text-secondary)] leading-relaxed">
-          {description}
-        </p>
-      </div>
+<BaseLayout title={`${title} — Ankit Kumar Arya`} description={description}>
+  <!-- 1px cyan scroll-progress hairline -->
+  <div
+    id="scroll-progress"
+    class="fixed top-0 left-0 h-[1px] bg-[#00E5FF] z-[60] pointer-events-none"
+    style="width: 0%;"
+    aria-hidden="true"
+  ></div>
 
-      <div class="flex flex-wrap gap-6 pt-6 border-t border-[var(--color-border-subtle)]">
-        {metrics?.map(metric => (
-          <div class="space-y-1">
-            <div class="font-mono text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest">metric</div>
-            <div class="font-mono text-sm text-[var(--color-accent-signal)]">{metric}</div>
+  <article class="max-w-3xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+    <a
+      href="/projects"
+      class="inline-block font-mono text-[11px] uppercase tracking-[0.16em] text-[#5C6470] hover:text-[#00E5FF] transition-colors mb-12"
+    >
+      ← All Work
+    </a>
+
+    <header class="space-y-6 pb-10 border-b border-white/[0.08]">
+      <h1 class="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F4F6F8] leading-[1.08]">
+        {title}
+      </h1>
+      <p class="text-lg sm:text-xl text-[#949BA8] leading-relaxed">
+        {description}
+      </p>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-4 text-sm">
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] mb-1">Stack</div>
+          <div class="text-[#F4F6F8]">{tags.slice(0, 3).join(', ')}</div>
+        </div>
+        {metrics && metrics.length > 0 && (
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] mb-1">Key Metrics</div>
+            <div class="text-[#F4F6F8]">{metrics.slice(0, 2).join(' · ')}</div>
           </div>
-        ))}
+        )}
         {liveUrl && (
-          <div class="space-y-1">
-            <div class="font-mono text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest">live_deployment</div>
-            <a href={liveUrl} target="_blank" rel="noopener noreferrer" class="font-mono text-sm text-[var(--color-accent-primary)] hover:underline">
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] mb-1">Live</div>
+            <a
+              href={liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[#F4F6F8] hover:text-[#00E5FF] transition-colors"
+            >
               {new URL(liveUrl).hostname} ↗
             </a>
           </div>
         )}
         {repoUrl && (
-          <div class="space-y-1">
-            <div class="font-mono text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest">repository</div>
-            <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="font-mono text-sm text-[var(--color-accent-primary)] hover:underline">
-              View Source ↗
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] mb-1">Source</div>
+            <a
+              href={repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[#F4F6F8] hover:text-[#00E5FF] transition-colors"
+            >
+              GitHub ↗
             </a>
           </div>
         )}
       </div>
     </header>
 
-    <!-- Content -->
-    <div class="prose prose-invert prose-cyan max-w-none 
-      prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-[var(--color-text-primary)]
-      prose-h2:text-2xl prose-h2:mt-16 prose-h2:mb-8 prose-h2:font-mono prose-h2:text-[var(--color-accent-primary)]
-      prose-p:text-[var(--color-text-secondary)] prose-p:leading-relaxed prose-p:text-lg
-      prose-strong:text-[var(--color-text-primary)]
-      prose-li:text-[var(--color-text-secondary)]
-      prose-code:text-[var(--color-accent-primary)] prose-code:bg-[var(--color-bg-elevated)] prose-code:px-1 prose-code:rounded
-    ">
+    <div class="editorial-prose pt-6">
       <Content />
     </div>
 
-    <!-- Footer CTA -->
-    <footer class="mt-24 pt-12 border-t border-[var(--color-border-subtle)]">
-      <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] p-8 rounded-lg text-center space-y-6">
-        <h3 class="text-2xl font-bold text-[var(--color-text-primary)]">Interested in this project?</h3>
-        <p class="text-[var(--color-text-secondary)] max-w-xl mx-auto">
-          Let's discuss the technical implementation, strategic impact, or how similar systems can be applied to your organization.
-        </p>
-        <div class="flex flex-wrap justify-center gap-4">
-          <a href="/contact" class="px-6 py-3 rounded-md bg-[var(--color-accent-primary)] text-[var(--color-bg-base)] font-semibold font-mono text-sm hover:opacity-90 transition-opacity">
-            Connect on LinkedIn
-          </a>
-          <a href="/projects" class="px-6 py-3 rounded-md bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] text-[var(--color-text-primary)] font-mono text-sm hover:border-[var(--color-accent-primary)]/40 transition-colors">
-            View More Projects
-          </a>
-        </div>
+    <footer class="mt-20 pt-10 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <p class="text-sm text-[#949BA8]">Want to discuss this project or similar systems?</p>
+      <div class="flex items-center gap-4">
+        <a
+          href="/contact"
+          class="px-5 py-2.5 rounded-full bg-[#F4F6F8] text-[#060708] text-sm font-medium hover:bg-white transition-colors"
+        >
+          Get in touch
+        </a>
+        <a
+          href="/projects"
+          class="text-sm text-[#949BA8] hover:text-[#00E5FF] transition-colors"
+        >
+          More work →
+        </a>
       </div>
     </footer>
   </article>
+
+  <script>
+    const bar = document.getElementById('scroll-progress');
+    if (bar) {
+      const update = () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(Math.max((scrollTop / docHeight) * 100, 0), 100) : 0;
+        bar.style.width = `${pct}%`;
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+    }
+  </script>
 </BaseLayout>

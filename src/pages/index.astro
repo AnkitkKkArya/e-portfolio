@@ -2,125 +2,110 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { ArrowRight } from 'lucide-astro';
 
 const flagshipProjects = (await getCollection('projects'))
-  .filter(p => p.data.isFlagship)
+  .filter((p) => p.data.isFlagship)
   .sort((a, b) => a.data.order - b.data.order);
 ---
 
 <BaseLayout>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-    <!-- Hero Terminal Strip -->
-    <div class="mb-8 inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-secondary)]">
-      <span class="w-2 h-2 rounded-full bg-[var(--color-accent-signal)] animate-pulse"></span>
-      <span class="typewriter-cmd">ankit@iimr:~$ whoami --role=ops-ai-hybrid</span><span class="cursor-blink" aria-hidden="true"></span>
-    </div>
-
-    <!-- Main Hero -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-24">
-      <div class="lg:col-span-8 space-y-6">
-        <h1 class="hero-stagger-1 text-4xl sm:text-6xl font-bold tracking-tight text-[var(--color-text-primary)]">
-          Operations, Strategy <span class="text-[var(--color-accent-primary)]">&times;</span> Applied AI.
-        </h1>
-        <p class="hero-stagger-2 text-lg sm:text-xl text-[var(--color-text-secondary)] max-w-2xl leading-relaxed">
-          MBA Candidate at <strong class="text-[var(--color-text-primary)]">IIM Raipur</strong> & B.Tech from <strong class="text-[var(--color-text-primary)]">IIT Roorkee</strong>. Designing governance frameworks, scaling enterprise strategies, and building production-grade optimization & AI systems.
+  <!-- Hero: Fits cleanly inside a single 1440x900 laptop viewport -->
+  <section class="relative w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 min-h-[calc(100svh-4rem)] flex items-center py-8 lg:py-0 overflow-hidden">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center w-full">
+      <!-- Typography -->
+      <div class="lg:col-span-5 xl:col-span-5 space-y-6 lg:space-y-7 z-10 order-2 lg:order-1">
+        <p class="enter font-mono text-[11px] uppercase tracking-[0.2em] text-[#949BA8]">
+          IIM Raipur · IIT Roorkee
         </p>
 
-        <div class="hero-stagger-3 flex flex-wrap gap-4 pt-4">
+        <h1 class="enter enter-delay-1 text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-[#F4F6F8]">
+          Ankit Kumar<br />Arya
+        </h1>
+
+        <p class="enter enter-delay-2 text-base sm:text-lg text-[#949BA8] max-w-[42ch] leading-relaxed">
+          Operations, Strategy &amp; Applied AI — designing governance frameworks and building working optimization and AI systems.
+        </p>
+
+        <div class="enter enter-delay-3 flex flex-wrap items-center gap-4 pt-2">
           <a
-            href="/projects"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[var(--color-accent-primary)] text-[var(--color-bg-base)] font-semibold font-mono text-sm hover:opacity-90 transition-opacity"
+            href="#selected-work"
+            class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#F4F6F8] text-[#060708] text-sm font-medium tracking-tight hover:bg-white transition-colors"
           >
-            Explore Case Studies <ArrowRight class="w-4 h-4" />
+            Selected Work
           </a>
           <a
             href="/resume"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] text-[var(--color-text-primary)] font-mono text-sm hover:bg-[var(--color-bg-elevated)] transition-colors"
+            class="inline-flex items-center justify-center px-6 py-3 rounded-full border border-white/[0.16] text-[#F4F6F8] text-sm font-medium tracking-tight hover:border-white/[0.35] hover:bg-white/[0.03] transition-colors"
           >
-            View Resume PDF
+            Resume
           </a>
         </div>
       </div>
 
-      <!-- Quick Stats Card -->
-      <div class="spotlight-card hero-stagger-3 lg:col-span-4 bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg p-6 space-y-6">
-        <div class="flex items-center justify-between border-b border-[var(--color-border-subtle)] pb-4 font-mono text-xs text-[var(--color-text-muted)]">
-          <span>SYSTEM_SUMMARY</span>
-          <span class="text-[var(--color-accent-signal)]">ONLINE</span>
-        </div>
-
-        <div class="space-y-4 font-mono text-xs">
-          <div class="flex justify-between items-center py-2 border-b border-[var(--color-border-subtle)]/50">
-            <span class="text-[var(--color-text-secondary)]">CURRENT_INSTITUTION</span>
-            <span class="text-[var(--color-text-primary)] font-semibold">IIM Raipur (MBA)</span>
-          </div>
-          <div class="flex justify-between items-center py-2 border-b border-[var(--color-border-subtle)]/50">
-            <span class="text-[var(--color-text-secondary)]">ENGINEERING_BASE</span>
-            <span class="text-[var(--color-text-primary)] font-semibold">IIT Roorkee (B.Tech)</span>
-          </div>
-          <div class="flex justify-between items-center py-2 border-b border-[var(--color-border-subtle)]/50">
-            <span class="text-[var(--color-text-secondary)]">FLAGSHIP_CASE_STUDIES</span>
-            <span class="text-[var(--color-accent-primary)] font-semibold">5 Active</span>
-          </div>
-          <div class="flex justify-between items-center py-2">
-            <span class="text-[var(--color-text-secondary)]">VERIFIED_CREDENTIALS</span>
-            <span class="text-[var(--color-accent-signal)] font-semibold">LSSGB, CSM, PBI</span>
-          </div>
-        </div>
-
-        <div class="pt-2">
-          <a
-            href="/about"
-            class="block w-full text-center py-2.5 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-primary)] hover:border-[var(--color-accent-primary)]/40 transition-colors"
-          >
-            // read full background
-          </a>
+      <!-- Visual: ABSOLUTE OPTIMIZATION seamlessly blended into #060708 -->
+      <div class="lg:col-span-7 xl:col-span-7 order-1 lg:order-2 flex items-center justify-center lg:justify-end">
+        <div class="relative w-full max-w-[780px] aspect-[16/10] sm:aspect-[16/10] lg:max-h-[calc(100svh-7rem)] flex items-center justify-center">
+          <img
+            id="hero-visual"
+            src="/images/hero-optimization.png"
+            alt="Ankit Kumar Arya — Absolute Optimization"
+            class="hero-mask w-full h-full object-contain object-center select-none pointer-events-none transition-transform duration-150 ease-out will-change-transform"
+            loading="eager"
+            decoding="async"
+          />
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- Flagship Showcase -->
-    <section class="space-y-12">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div class="space-y-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest">
-            <span class="w-2 h-2 rounded-full bg-[var(--color-accent-signal)]"></span>
-            flagship_work
-          </div>
-          <h2 class="text-3xl sm:text-4xl font-bold text-[var(--color-text-primary)] tracking-tight">
-            Selected <span class="text-[var(--color-accent-primary)]">Case Studies</span>
-          </h2>
-        </div>
-        <a href="/projects" class="font-mono text-sm text-[var(--color-accent-primary)] hover:underline flex items-center gap-2 group">
-          View all projects <ArrowRight class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-        </a>
-      </div>
+  <!-- Selected Work: Hairline editorial rows -->
+  <section id="selected-work" class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-12 pb-16 sm:pt-16 sm:pb-24">
+    <div class="flex items-baseline justify-between gap-4 pb-6 border-b border-white/[0.08]">
+      <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#F4F6F8]">
+        Selected Work
+      </h2>
+      <a
+        href="/projects"
+        class="text-sm text-[#949BA8] hover:text-[#00E5FF] transition-colors whitespace-nowrap"
+      >
+        All projects →
+      </a>
+    </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {flagshipProjects.slice(0, 3).map((project) => (
-          <ProjectCard 
-            title={project.data.title}
-            description={project.data.description}
-            tags={project.data.tags}
-            metrics={project.data.metrics}
-            slug={project.id}
-            isFlagship={true}
-          />
-        ))}
-        {flagshipProjects.slice(3, 5).map((project) => (
-          <div class="md:col-span-2 lg:col-span-1">
-            <ProjectCard 
-              title={project.data.title}
-              description={project.data.description}
-              tags={project.data.tags}
-              metrics={project.data.metrics}
-              slug={project.id}
-              isFlagship={true}
-            />
-          </div>
-        ))}
-      </div>
-    </section>
-  </div>
+    <div>
+      {flagshipProjects.map((project, idx) => (
+        <ProjectCard
+          index={idx}
+          title={project.data.title}
+          description={project.data.description}
+          tags={project.data.tags}
+          slug={project.id}
+        />
+      ))}
+    </div>
+  </section>
+
+  <script>
+    const heroImg = document.getElementById('hero-visual');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (heroImg && !prefersReduced) {
+      let ticking = false;
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            window.requestAnimationFrame(() => {
+              const progress = Math.min(Math.max(window.scrollY / 600, 0), 1);
+              const scale = 1 - progress * 0.04;
+              const translateY = progress * 16;
+              heroImg.style.transform = `translate3d(0, ${translateY}px, 0) scale(${scale})`;
+              ticking = false;
+            });
+            ticking = true;
+          }
+        },
+        { passive: true }
+      );
+    }
+  </script>
 </BaseLayout>

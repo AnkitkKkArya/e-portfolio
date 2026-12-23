@@ -1,76 +1,26 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { Mail, Linkedin, Github, Copy, Check } from 'lucide-astro';
 ---
 
-<BaseLayout>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-    <!-- Terminal Breadcrumb -->
-    <div class="mb-8 inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-secondary)]">
-      <span class="w-2 h-2 rounded-full bg-[var(--color-accent-primary)]"></span>
-      <span>ankit@iimr:~$ mailto --secure</span>
-    </div>
-
-    <!-- Header Section -->
-    <div class="space-y-4 mb-16">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest">
-        <span>09_contact</span>
-      </div>
-      <h1 class="text-4xl sm:text-5xl font-bold text-[var(--color-text-primary)] tracking-tight">
-        Contact &amp; <span class="text-[var(--color-accent-primary)]">Channels</span>
+<BaseLayout title="Contact — Ankit Kumar Arya">
+  <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+    <header class="max-w-2xl space-y-4 mb-16">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#5C6470]">Contact</p>
+      <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F4F6F8]">
+        Get in touch
       </h1>
-      <p class="text-[var(--color-text-secondary)] max-w-3xl text-lg leading-relaxed">
-        Get in touch for professional opportunities in operations, consulting, strategy, and applied AI systems.
+      <p class="text-[#949BA8] text-lg leading-relaxed">
+        Open to conversations on operations, consulting, strategy, and applied AI roles.
       </p>
-    </div>
+    </header>
 
-    <!-- Contact Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-      <!-- LinkedIn Card -->
-      <a
-        href="https://www.linkedin.com/in/ankit-kumar-arya-069b27239/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="p-8 bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg space-y-4 hover:border-[var(--color-accent-primary)]/40 transition-colors group block"
-      >
-        <div class="p-3 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] w-fit text-[var(--color-accent-primary)] group-hover:scale-110 transition-transform">
-          <Linkedin class="w-6 h-6" />
-        </div>
-        <div class="space-y-2">
-          <div class="font-mono text-xs text-[var(--color-text-muted)]">// professional_network</div>
-          <h2 class="text-xl font-bold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent-primary)] transition-colors">LinkedIn Profile</h2>
-          <p class="text-sm text-[var(--color-text-secondary)]">Connect for professional inquiries, career opportunities, and networking.</p>
-        </div>
-      </a>
-
-      <!-- GitHub Card -->
-      <a
-        href="https://github.com/AnkitkKkArya"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="p-8 bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg space-y-4 hover:border-[var(--color-accent-primary)]/40 transition-colors group block"
-      >
-        <div class="p-3 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] w-fit text-[var(--color-accent-primary)] group-hover:scale-110 transition-transform">
-          <Github class="w-6 h-6" />
-        </div>
-        <div class="space-y-2">
-          <div class="font-mono text-xs text-[var(--color-text-muted)]">// source_code_repositories</div>
-          <h2 class="text-xl font-bold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent-primary)] transition-colors">GitHub Repositories</h2>
-          <p class="text-sm text-[var(--color-text-secondary)]">Explore open-source systems, optimization solvers, and full-stack projects.</p>
-        </div>
-      </a>
-
-      <!-- Email Card -->
-      <div class="spotlight-card p-8 bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg space-y-4">
-        <div class="p-3 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] w-fit text-[var(--color-accent-primary)]">
-          <Mail class="w-6 h-6" />
-        </div>
-        <div class="space-y-3">
-          <div class="font-mono text-xs text-[var(--color-accent-signal)]">// direct_communication</div>
-          <h2 class="text-xl font-bold text-[var(--color-text-primary)]">Electronic Mail</h2>
+    <div class="max-w-3xl border-t border-white/[0.08] divide-y divide-white/[0.08]">
+      <div class="py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5C6470]">Email</span>
+        <div class="flex flex-wrap items-center gap-4">
           <a
             href="mailto:ankitarya2301@gmail.com"
-            class="block font-mono text-sm text-[var(--color-accent-primary)] hover:underline break-all"
+            class="text-lg sm:text-xl text-[#F4F6F8] hover:text-[#00E5FF] transition-colors break-all"
           >
             ankitarya2301@gmail.com
           </a>
@@ -78,50 +28,54 @@ import { Mail, Linkedin, Github, Copy, Check } from 'lucide-astro';
             id="copy-email-btn"
             type="button"
             data-email="ankitarya2301@gmail.com"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-primary)] hover:border-[var(--color-accent-primary)]/50 transition-colors cursor-pointer"
+            class="px-3.5 py-1.5 rounded-full border border-white/[0.16] text-xs font-mono text-[#949BA8] hover:text-[#F4F6F8] hover:border-white/[0.35] transition-colors cursor-pointer"
           >
-            <Copy class="w-3.5 h-3.5 copy-icon" />
-            <Check class="w-3.5 h-3.5 check-icon hidden text-[var(--color-accent-signal)]" />
-            <span class="copy-label">copy email</span>
+            Copy
           </button>
-          <p class="text-xs text-[var(--color-text-muted)] pt-1">Phone number kept private per privacy guidelines.</p>
         </div>
       </div>
+
+      <a
+        href="https://www.linkedin.com/in/ankit-kumar-arya-069b27239/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group py-8 flex items-center justify-between gap-4 hover:bg-white/[0.02] -mx-3 px-3 transition-colors"
+      >
+        <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5C6470]">LinkedIn</span>
+        <span class="text-lg sm:text-xl text-[#F4F6F8] group-hover:text-[#00E5FF] transition-colors">
+          ankit-kumar-arya ↗
+        </span>
+      </a>
+
+      <a
+        href="https://github.com/AnkitkKkArya"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group py-8 flex items-center justify-between gap-4 hover:bg-white/[0.02] -mx-3 px-3 transition-colors"
+      >
+        <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5C6470]">GitHub</span>
+        <span class="text-lg sm:text-xl text-[#F4F6F8] group-hover:text-[#00E5FF] transition-colors">
+          AnkitkKkArya ↗
+        </span>
+      </a>
     </div>
 
-    <!-- Terminal Status Banner -->
-    <div class="p-6 bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg font-mono text-xs flex flex-col sm:flex-row items-center justify-between gap-4 text-[var(--color-text-secondary)]">
-      <div class="flex items-center gap-3">
-        <span class="w-2.5 h-2.5 rounded-full bg-[var(--color-accent-signal)] animate-pulse"></span>
-        <span>Secure transmission protocol active. No backend form required.</span>
-      </div>
-      <div class="text-[var(--color-text-muted)]">
-        iim_raipur // iit_roorkee
-      </div>
-    </div>
+    <p class="text-xs text-[#5C6470] mt-10">Phone number kept private.</p>
   </div>
 
   <script>
-    const copyBtn = document.getElementById('copy-email-btn');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', async () => {
-        const email = copyBtn.getAttribute('data-email') || '';
+    const btn = document.getElementById('copy-email-btn');
+    if (btn) {
+      btn.addEventListener('click', async () => {
+        const email = btn.getAttribute('data-email') || '';
         try {
           await navigator.clipboard.writeText(email);
-          const label = copyBtn.querySelector('.copy-label');
-          const copyIcon = copyBtn.querySelector('.copy-icon');
-          const checkIcon = copyBtn.querySelector('.check-icon');
-          if (label) label.textContent = 'copied ✓';
-          copyIcon?.classList.add('hidden');
-          checkIcon?.classList.remove('hidden');
+          btn.textContent = 'Copied';
           setTimeout(() => {
-            if (label) label.textContent = 'copy email';
-            copyIcon?.classList.remove('hidden');
-            checkIcon?.classList.add('hidden');
+            btn.textContent = 'Copy';
           }, 2000);
         } catch {
-          const label = copyBtn.querySelector('.copy-label');
-          if (label) label.textContent = 'copy failed';
+          btn.textContent = 'Failed';
         }
       });
     }

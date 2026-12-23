@@ -1,91 +1,56 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { FileText, Download, ExternalLink } from 'lucide-astro';
 ---
 
-<BaseLayout>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-    <!-- Terminal Breadcrumb -->
-    <div class="mb-8 inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-secondary)]">
-      <span class="w-2 h-2 rounded-full bg-[var(--color-accent-primary)]"></span>
-      <span>ankit@iimr:~$ view /documents/Ankit_Kumar_Arya_Resume.pdf</span>
-    </div>
-
-    <!-- Header Section -->
-    <div class="space-y-4 mb-16">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest">
-        <span>08_resume</span>
-      </div>
-      <h1 class="text-4xl sm:text-5xl font-bold text-[var(--color-text-primary)] tracking-tight">
-        Curriculum <span class="text-[var(--color-accent-primary)]">Vitae</span>
-      </h1>
-      <p class="text-[var(--color-text-secondary)] max-w-3xl text-lg leading-relaxed">
-        Professional resume detailing academic background at IIM Raipur and IIT Roorkee, professional internships, and optimization engineering experience.
-      </p>
-    </div>
-
-    <!-- Resume Actions & PDF Viewer Section -->
-    <div class="space-y-8">
-      <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div class="flex items-center gap-4">
-          <div class="p-3 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] text-[var(--color-accent-primary)]">
-            <FileText class="w-8 h-8" />
-          </div>
-          <div class="space-y-1">
-            <h2 class="font-mono text-sm font-semibold text-[var(--color-text-primary)]">Ankit_Kumar_Arya_Resume.pdf</h2>
-            <p class="font-mono text-xs text-[var(--color-text-muted)]">Target: Operations / Consulting &times; Applied AI Hybrid</p>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3">
-          <a
-            href="/documents/Ankit_Kumar_Arya_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-primary)] hover:border-[var(--color-accent-primary)]/40 transition-colors"
-          >
-            Open in New Tab <ExternalLink class="w-3.5 h-3.5" />
-          </a>
-          <a
-            href="/documents/Ankit_Kumar_Arya_Resume.pdf"
-            download
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[var(--color-accent-primary)] text-[var(--color-bg-base)] font-mono text-xs font-semibold hover:opacity-90 transition-opacity"
-          >
-            <Download class="w-4 h-4" /> Download PDF
-          </a>
-        </div>
+<BaseLayout title="Resume — Ankit Kumar Arya">
+  <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+    <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-10 border-b border-white/[0.08] mb-10">
+      <div class="space-y-3">
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#5C6470]">Resume</p>
+        <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F4F6F8]">
+          Curriculum Vitae
+        </h1>
       </div>
 
-      <!-- Embedded PDF Viewer -->
-      <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg overflow-hidden">
-        <object
-          data="/documents/Ankit_Kumar_Arya_Resume.pdf#view=FitH"
-          type="application/pdf"
-          class="w-full h-[780px] sm:h-[900px] bg-[var(--color-bg-elevated)]"
-          aria-label="Ankit Kumar Arya Resume PDF Preview"
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href="/documents/Ankit_Kumar_Arya_Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-5 py-2.5 rounded-full border border-white/[0.16] text-[#F4F6F8] text-sm font-medium hover:border-white/[0.35] hover:bg-white/[0.03] transition-colors"
         >
-          <iframe
-            src="/documents/Ankit_Kumar_Arya_Resume.pdf#view=FitH"
-            class="w-full h-[780px] sm:h-[900px] border-0 bg-[var(--color-bg-elevated)]"
-            title="Ankit Kumar Arya Resume PDF Preview"
-          >
-            <div class="flex flex-col items-center justify-center p-12 text-center space-y-4">
-              <FileText class="w-12 h-12 text-[var(--color-text-muted)]" />
-              <p class="font-mono text-sm text-[var(--color-text-secondary)]">
-                Your browser cannot display the embedded PDF preview.
-              </p>
-              <a
-                href="/documents/Ankit_Kumar_Arya_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[var(--color-accent-primary)] text-[var(--color-bg-base)] font-mono text-xs font-semibold"
-              >
-                Open Raw PDF <ExternalLink class="w-3.5 h-3.5" />
-              </a>
-            </div>
-          </iframe>
-        </object>
+          Open in New Tab ↗
+        </a>
+        <a
+          href="/documents/Ankit_Kumar_Arya_Resume.pdf"
+          download
+          class="px-5 py-2.5 rounded-full bg-[#F4F6F8] text-[#060708] text-sm font-medium hover:bg-white transition-colors"
+        >
+          Download PDF
+        </a>
       </div>
+    </header>
+
+    <div class="border border-white/[0.08] bg-white/[0.02] overflow-hidden">
+      <object
+        data="/documents/Ankit_Kumar_Arya_Resume.pdf#view=FitH"
+        type="application/pdf"
+        class="w-full h-[78vh] min-h-[600px]"
+        aria-label="Ankit Kumar Arya Resume PDF"
+      >
+        <iframe
+          src="/documents/Ankit_Kumar_Arya_Resume.pdf#view=FitH"
+          class="w-full h-[78vh] min-h-[600px] border-0"
+          title="Ankit Kumar Arya Resume PDF"
+        >
+          <p class="p-8 text-sm text-[#949BA8]">
+            Unable to display PDF inline.{' '}
+            <a href="/documents/Ankit_Kumar_Arya_Resume.pdf" class="text-[#F4F6F8] underline">
+              Download Ankit_Kumar_Arya_Resume.pdf
+            </a>
+          </p>
+        </iframe>
+      </object>
     </div>
   </div>
 </BaseLayout>

@@ -1,251 +1,172 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { ExternalLink, CheckCircle2 } from 'lucide-astro';
+
+const capabilities = [
+  {
+    group: 'Operations Research',
+    items: ['PuLP / CBC Solver', 'Google OR-Tools', 'SciPy Optimization', 'Queueing Simulation', 'Lean Six Sigma'],
+  },
+  {
+    group: 'Applied AI & Agents',
+    items: ['Ollama (qwen2.5:7b)', 'Multi-Agent Systems', 'QLoRA (Unsloth)', 'PaddleOCR', 'FastAPI & Python'],
+  },
+  {
+    group: 'Full-Stack & Web',
+    items: ['Astro', 'React & TypeScript', 'Tailwind CSS v4', 'Express & Node.js', 'PostgreSQL & SQLite'],
+  },
+  {
+    group: 'Analytics & BI',
+    items: ['Microsoft Power BI', 'Advanced Excel', 'Tableau', 'R (Econometrics)', 'Google Sheets Sync'],
+  },
+  {
+    group: 'Delivery & Infra',
+    items: ['Git & GitHub', 'Vercel & Railway', 'Docker', 'Stripe', 'Clerk Auth'],
+  },
+  {
+    group: 'Strategy & Governance',
+    items: ['Total Rewards / EVP', 'ScrumMaster (CSM)', 'Statutory Value Index', 'Market Sizing', 'Case Simulations'],
+  },
+];
 
 const certifications = [
   {
-    title: "Lean Six Sigma Green Belt (LSSGB)",
-    issuer: "Grant Thornton Bharat",
-    date: "August 13, 2025",
-    id: "72cf8fe25219",
-    category: "Operations & Quality",
+    title: 'Lean Six Sigma Green Belt (LSSGB)',
+    issuer: 'Grant Thornton Bharat',
+    date: 'Aug 2025',
+    id: '72cf8fe25219',
     url: null,
-    thumb: "/images/certs/lssgb-gt.png"
+    thumb: '/images/certs/lssgb-gt.png',
   },
   {
-    title: "Certified ScrumMaster® (CSM)",
-    issuer: "Scrum Alliance",
-    date: "September 05, 2025 (Active through Sep 2027)",
-    id: "001781130",
-    category: "Agile & Project Management",
+    title: 'Certified ScrumMaster® (CSM)',
+    issuer: 'Scrum Alliance',
+    date: 'Sep 2025',
+    id: '001781130',
     url: null,
-    thumb: "/images/certs/csm-scrum-alliance.png"
+    thumb: '/images/certs/csm-scrum-alliance.png',
   },
   {
-    title: "Microsoft Power BI Desktop for Business Intelligence",
-    issuer: "Udemy (Maven Analytics, Chris Dutton, Aaron Parry)",
-    date: "August 26, 2025",
-    id: "UC-9a8387ab-4d89-4de2-95c5-bede2d2eb123",
-    category: "Analytics & BI",
-    url: "https://ude.my/UC-9a8387ab-4d89-4de2-95c5-bede2d2eb123",
-    thumb: "/images/certs/power-bi-udemy.png"
+    title: 'Microsoft Power BI Desktop for BI',
+    issuer: 'Udemy · Maven Analytics',
+    date: 'Aug 2025',
+    id: 'UC-9a8387ab-4d89-4de2-95c5-bede2d2eb123',
+    url: 'https://ude.my/UC-9a8387ab-4d89-4de2-95c5-bede2d2eb123',
+    thumb: '/images/certs/power-bi-udemy.png',
   },
   {
-    title: "Learn Microsoft Excel + AI: Go From Beginner to Expert Fast",
-    issuer: "Udemy (Todd McLeod)",
-    date: "August 26, 2025",
-    id: "UC-96ad01da-d045-42c8-be43-d517837d6afa",
-    category: "Data & AI Tools",
-    url: "https://ude.my/UC-96ad01da-d045-42c8-be43-d517837d6afa",
-    thumb: "/images/certs/excel-ai-udemy.png"
+    title: 'Microsoft Excel + AI',
+    issuer: 'Udemy · Todd McLeod',
+    date: 'Aug 2025',
+    id: 'UC-96ad01da-d045-42c8-be43-d517837d6afa',
+    url: 'https://ude.my/UC-96ad01da-d045-42c8-be43-d517837d6afa',
+    thumb: '/images/certs/excel-ai-udemy.png',
   },
   {
-    title: "Agile Project Management",
-    issuer: "Google / Coursera (Amanda Brophy)",
-    date: "December 14, 2023",
-    id: "2Y26982RMKBV",
-    category: "Agile & Project Management",
-    url: "https://coursera.org/verify/2Y26982RMKBV",
-    thumb: "/images/certs/agile-google.png"
+    title: 'Agile Project Management',
+    issuer: 'Google · Coursera',
+    date: 'Dec 2023',
+    id: '2Y26982RMKBV',
+    url: 'https://coursera.org/verify/2Y26982RMKBV',
+    thumb: '/images/certs/agile-google.png',
   },
   {
-    title: "BCG Climate & Sustainability Job Simulation",
-    issuer: "Boston Consulting Group (BCG) / Forage",
-    date: "August 9, 2025",
-    id: "u2ePJMuNxuSd9pJgB",
-    category: "Sustainability & Strategy",
+    title: 'Climate & Sustainability Simulation',
+    issuer: 'BCG · Forage',
+    date: 'Aug 2025',
+    id: 'u2ePJMuNxuSd9pJgB',
     url: null,
-    thumb: "/images/certs/bcg-climate.png"
+    thumb: '/images/certs/bcg-climate.png',
   },
   {
-    title: "Skilled Sapiens Growth & Strategy Consultant Intern (Live Project)",
-    issuer: "Skilled Sapiens",
-    date: "August 20, 2025 (July 20 – Aug 20, 2025)",
-    id: "SS-LP-JA-07-844",
-    category: "Consulting & Growth",
+    title: 'Growth & Strategy Consultant Intern',
+    issuer: 'Skilled Sapiens',
+    date: 'Aug 2025',
+    id: 'SS-LP-JA-07-844',
     url: null,
-    thumb: "/images/certs/skilled-sapiens.png"
-  }
+    thumb: '/images/certs/skilled-sapiens.png',
+  },
 ];
 ---
 
-<BaseLayout>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-    <!-- Terminal Breadcrumb -->
-    <div class="mb-8 inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-xs text-[var(--color-text-secondary)]">
-      <span class="w-2 h-2 rounded-full bg-[var(--color-accent-primary)]"></span>
-      <span>ankit@iimr:~$ pkg query --skills-certs</span>
-    </div>
-
-    <!-- Header Section -->
-    <div class="space-y-4 mb-16">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest">
-        <span>07_skills</span>
-      </div>
-      <h1 class="text-4xl sm:text-5xl font-bold text-[var(--color-text-primary)] tracking-tight">
-        Technical Stack &amp; <span class="text-[var(--color-accent-primary)]">Certifications</span>
+<BaseLayout title="Skills & Certifications — Ankit Kumar Arya">
+  <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+    <header class="max-w-2xl space-y-4 mb-16">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#5C6470]">Skills</p>
+      <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F4F6F8]">
+        Capabilities &amp; credentials
       </h1>
-      <p class="text-[var(--color-text-secondary)] max-w-3xl text-lg leading-relaxed">
-        Exhaustive catalog of engineering tools, analytical frameworks, and verified professional certifications.
-      </p>
-    </div>
+    </header>
 
-    <!-- Technical Stack Categories -->
-    <div class="space-y-12 mb-20">
-      <div class="border-b border-[var(--color-border-subtle)] pb-4">
-        <h2 class="text-2xl font-bold text-[var(--color-text-primary)] tracking-tight flex items-center gap-2 font-mono">
-          <span class="text-[var(--color-accent-primary)]">//</span> technical_architecture_stack
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12 pb-20 border-b border-white/[0.08]">
+      {capabilities.map((cap) => (
+        <div class="space-y-3">
+          <h2 class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5C6470] pb-2 border-b border-white/[0.08]">
+            {cap.group}
+          </h2>
+          <ul class="space-y-1.5 text-sm text-[#949BA8]">
+            {cap.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <section class="pt-16">
+      <div class="flex items-baseline justify-between pb-6 border-b border-white/[0.08]">
+        <h2 class="text-2xl font-semibold tracking-[-0.02em] text-[#F4F6F8]">
+          Verified Certifications
         </h2>
+        <span class="font-mono text-[11px] text-[#5C6470]">07</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 font-mono text-xs">
-        <!-- 01. Operations Research -->
-        <div class="p-6 bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg space-y-4">
-          <div class="text-[var(--color-accent-primary)] font-semibold uppercase tracking-wider">01 // Operations Research</div>
-          <ul class="space-y-2 text-[var(--color-text-secondary)]">
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> PuLP / CBC Solver</li>
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> Google OR-Tools</li>
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> SciPy Optimization</li>
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> Queueing Network Simulation</li>
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> Lean Six Sigma Methodologies</li>
-          </ul>
-        </div>
-
-        <!-- 02. Applied AI & Agents -->
-        <div class="p-6 bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg space-y-4">
-          <div class="text-[var(--color-accent-primary)] font-semibold uppercase tracking-wider">02 // Applied AI &amp; Agents</div>
-          <ul class="space-y-2 text-[var(--color-text-secondary)]">
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> Ollama (qwen2.5:7b, llama3)</li>
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> Multi-Agent Frameworks</li>
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> QLoRA Fine-Tuning (Unsloth)</li>
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> PaddleOCR Document Parsing</li>
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> FastAPI &amp; Python Services</li>
-          </ul>
-        </div>
-
-        <!-- 03. Full-Stack & Web -->
-        <div class="p-6 bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg space-y-4">
-          <div class="text-[var(--color-accent-primary)] font-semibold uppercase tracking-wider">03 // Full-Stack &amp; Web</div>
-          <ul class="space-y-2 text-[var(--color-text-secondary)]">
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> Astro (Static-First)</li>
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> React &amp; TypeScript (Strict)</li>
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> Tailwind CSS v4</li>
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> Express.js &amp; Node.js</li>
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> PostgreSQL &amp; SQLite</li>
-          </ul>
-        </div>
-
-        <!-- 04. Analytics & BI -->
-        <div class="p-6 bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg space-y-4">
-          <div class="text-[var(--color-accent-primary)] font-semibold uppercase tracking-wider">04 // Analytics &amp; BI</div>
-          <ul class="space-y-2 text-[var(--color-text-secondary)]">
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> Microsoft Power BI</li>
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> Advanced Excel (Modeling)</li>
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> Tableau Visualizations</li>
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> R Language (Econometrics)</li>
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> Google Sheets Advanced Sync</li>
-          </ul>
-        </div>
-
-        <!-- 05. DevOps & Delivery -->
-        <div class="p-6 bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg space-y-4">
-          <div class="text-[var(--color-accent-primary)] font-semibold uppercase tracking-wider">05 // DevOps &amp; Delivery</div>
-          <ul class="space-y-2 text-[var(--color-text-secondary)]">
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> Git &amp; GitHub Workflows</li>
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> Vercel &amp; Railway Hosting</li>
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> Docker Containerization</li>
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> Stripe Payment Integration</li>
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> Clerk Auth &amp; Multi-Tenant SaaS</li>
-          </ul>
-        </div>
-
-        <!-- 06. Strategy & Governance -->
-        <div class="p-6 bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg space-y-4">
-          <div class="text-[var(--color-accent-primary)] font-semibold uppercase tracking-wider">06 // Strategy &amp; Governance</div>
-          <ul class="space-y-2 text-[var(--color-text-secondary)]">
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> Total Rewards &amp; EVP Frameworks</li>
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> Agile ScrumMaster (CSM)</li>
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> Statutory Value Index Modeling</li>
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> Market Sizing &amp; Competitor Intel</li>
-            <li class="flex items-center gap-2"><span class="text-[var(--color-accent-signal)]">&gt;</span> Business Case Simulation Design</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- Verified Certifications Section -->
-    <div class="space-y-8">
-      <div class="border-b border-[var(--color-border-subtle)] pb-4 flex items-center justify-between">
-        <h2 class="text-2xl font-bold text-[var(--color-text-primary)] tracking-tight flex items-center gap-2 font-mono">
-          <span class="text-[var(--color-accent-primary)]">//</span> verified_certifications (7)
-        </h2>
-        <span class="font-mono text-xs text-[var(--color-accent-signal)]">100% verified</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 pt-10">
         {certifications.map((cert) => (
-          <div class="spotlight-card reveal p-6 bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg space-y-4 flex flex-col justify-between hover:border-[var(--color-accent-primary)]/40 transition-colors">
-            <div class="space-y-4">
-              <a
-                href={cert.thumb}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="block overflow-hidden rounded border border-[var(--color-border-subtle)] bg-[var(--color-bg-elevated)] group/thumb"
-                title={`View full certificate: ${cert.title}`}
-              >
-                <img
-                  src={cert.thumb}
-                  alt={`${cert.title} certificate issued by ${cert.issuer}`}
-                  loading="lazy"
-                  class="w-full h-44 object-cover object-top transition-transform duration-300 group-hover/thumb:scale-105"
-                />
-              </a>
-              <div class="space-y-3">
-                <div class="flex items-center justify-between gap-2 font-mono text-xs">
-                  <span class="px-2 py-1 rounded bg-[var(--color-bg-elevated)] text-[var(--color-accent-primary)] border border-[var(--color-border-subtle)]">
-                    {cert.category}
-                  </span>
-                  <span class="text-[var(--color-text-muted)] text-right">{cert.date}</span>
-                </div>
-                <h3 class="text-lg font-bold text-[var(--color-text-primary)] tracking-tight">
-                  {cert.title}
-                </h3>
-                <p class="text-sm text-[var(--color-text-secondary)]">
-                  Issuer: <strong class="text-[var(--color-text-primary)]">{cert.issuer}</strong>
-                </p>
+          <article class="reveal group flex flex-col space-y-4">
+            <a
+              href={cert.thumb}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block overflow-hidden bg-white/[0.03] border border-white/[0.08] p-2 transition-colors group-hover:border-white/[0.2]"
+              title={`Open full certificate: ${cert.title}`}
+            >
+              <img
+                src={cert.thumb}
+                alt={`${cert.title} — ${cert.issuer}`}
+                loading="lazy"
+                class="w-full aspect-[4/3] object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            </a>
+            <div class="space-y-1">
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="text-base font-medium text-[#F4F6F8] leading-snug">{cert.title}</h3>
+                <span class="font-mono text-[10px] text-[#5C6470] flex-shrink-0">{cert.date}</span>
               </div>
-            </div>
-
-            <div class="pt-4 border-t border-[var(--color-border-subtle)] flex items-center justify-between gap-3 font-mono text-xs">
-              <span class="text-[var(--color-text-muted)] truncate">ID: {cert.id}</span>
-              <div class="flex items-center gap-3 flex-shrink-0">
+              <p class="text-xs text-[#949BA8]">{cert.issuer}</p>
+              <div class="flex items-center gap-4 pt-1 font-mono text-[10px] uppercase tracking-wider">
                 <a
                   href={cert.thumb}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-[var(--color-text-secondary)] hover:text-[var(--color-accent-primary)] transition-colors"
+                  class="text-[#949BA8] hover:text-[#00E5FF] transition-colors"
                 >
-                  Full View
+                  Full View ↗
                 </a>
-                {cert.url ? (
+                {cert.url && (
                   <a
                     href={cert.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 text-[var(--color-accent-primary)] hover:underline"
+                    class="text-[#949BA8] hover:text-[#00E5FF] transition-colors"
                   >
-                    Verify <ExternalLink class="w-3.5 h-3.5" />
+                    Verify ↗
                   </a>
-                ) : (
-                  <span class="text-[var(--color-accent-signal)] flex items-center gap-1">
-                    <CheckCircle2 class="w-3.5 h-3.5" /> Verified
-                  </span>
                 )}
               </div>
             </div>
-          </div>
+          </article>
         ))}
       </div>
-    </div>
+    </section>
   </div>
 </BaseLayout>

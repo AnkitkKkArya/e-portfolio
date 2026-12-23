@@ -1,60 +1,45 @@
 ---
 interface Props {
+  index?: number;
   title: string;
   description: string;
   tags: string[];
-  metrics?: string[];
   slug: string;
-  isFlagship?: boolean;
+  compact?: boolean;
 }
 
-const { title, description, tags, metrics, slug, isFlagship } = Astro.props;
+const { index, title, description, tags, slug, compact = false } = Astro.props;
+const num = typeof index === 'number' ? String(index + 1).padStart(2, '0') : null;
 ---
 
-<a 
+<a
   href={`/projects/${slug}`}
-  class={`spotlight-card reveal group block bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-lg overflow-hidden ${isFlagship ? 'p-6 sm:p-8' : 'p-5'}`}
+  class={`reveal group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline border-b border-white/[0.08] transition-colors duration-200 hover:bg-white/[0.03] -mx-3 px-3 sm:-mx-4 sm:px-4 rounded-sm ${compact ? 'py-5' : 'py-7 sm:py-8'}`}
 >
-  <div class="flex flex-col h-full space-y-4">
-    <div class="flex items-center justify-between">
-      <div class="flex flex-wrap gap-2">
-        {tags.slice(0, 3).map(tag => (
-          <span class="font-mono text-[10px] uppercase tracking-wider text-[var(--color-accent-primary)] bg-[var(--color-accent-primary)]/5 px-2 py-0.5 rounded border border-[var(--color-accent-primary)]/20">
-            {tag}
-          </span>
-        ))}
-      </div>
-      {isFlagship && (
-        <span class="font-mono text-[10px] text-[var(--color-accent-signal)] flex items-center gap-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-accent-signal)] animate-pulse"></span>
-          FLAGSHIP
-        </span>
-      )}
-    </div>
-
-    <div class="space-y-2">
-      <h3 class={`font-bold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent-primary)] transition-colors ${isFlagship ? 'text-xl sm:text-2xl' : 'text-lg'}`}>
-        {title}
-      </h3>
-      <p class={`text-[var(--color-text-secondary)] line-clamp-3 leading-relaxed ${isFlagship ? 'text-sm sm:text-base' : 'text-xs'}`}>
-        {description}
-      </p>
-    </div>
-
-    {metrics && metrics.length > 0 && (
-      <div class="flex flex-wrap gap-3 pt-2 mt-auto border-t border-[var(--color-border-subtle)]/50 pt-4">
-        {metrics.map(metric => (
-          <span class="font-mono text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest">
-            {metric}
-          </span>
-        ))}
-      </div>
+  <div class="md:col-span-5 flex items-baseline gap-4">
+    {num && (
+      <span class="font-mono text-[11px] text-[#5C6470] tabular-nums flex-shrink-0">
+        {num}
+      </span>
     )}
-    
-    {!isFlagship && (
-      <div class="pt-2 mt-auto font-mono text-[10px] text-[var(--color-accent-primary)] opacity-0 group-hover:opacity-100 transition-opacity">
-        READ_CASE_STUDY →
-      </div>
-    )}
+    <h3 class={`font-medium text-[#F4F6F8] group-hover:text-white transition-colors ${compact ? 'text-lg' : 'text-xl sm:text-2xl tracking-[-0.02em]'}`}>
+      {title}
+    </h3>
+  </div>
+
+  <p class="md:col-span-5 text-sm text-[#949BA8] leading-relaxed line-clamp-2">
+    {description}
+  </p>
+
+  <div class="md:col-span-2 flex items-center justify-between md:justify-end gap-4">
+    <span class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] truncate">
+      {tags.slice(0, 2).join(' · ')}
+    </span>
+    <span
+      class="text-[#5C6470] group-hover:text-[#00E5FF] group-hover:translate-x-1 transition-all duration-200 flex-shrink-0"
+      aria-hidden="true"
+    >
+      →
+    </span>
   </div>
 </a>

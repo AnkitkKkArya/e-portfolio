@@ -1,0 +1,153 @@
+---
+const items = [
+  { group: 'Navigate', label: 'Home', href: '/', shortcut: 'G H' },
+  { group: 'Navigate', label: 'Work / Projects', href: '/projects', shortcut: 'G W' },
+  { group: 'Navigate', label: 'About', href: '/about', shortcut: 'G A' },
+  { group: 'Navigate', label: 'Experience', href: '/experience', shortcut: 'G E' },
+  { group: 'Navigate', label: 'Research', href: '/research', shortcut: 'G R' },
+  { group: 'Navigate', label: 'Leadership', href: '/leadership', shortcut: 'G L' },
+  { group: 'Navigate', label: 'Skills & Certifications', href: '/skills', shortcut: 'G S' },
+  { group: 'Navigate', label: 'Resume (PDF)', href: '/resume', shortcut: 'G P' },
+  { group: 'Navigate', label: 'Contact', href: '/contact', shortcut: 'G C' },
+  { group: 'Flagship Work', label: 'EVP Benefits Decision Engine', href: '/projects/evp-benefits-decision-engine', shortcut: '01' },
+  { group: 'Flagship Work', label: 'Learning Culture Maturity Index (LCMI)', href: '/projects/lcmi', shortcut: '02' },
+  { group: 'Flagship Work', label: 'Multi-Agent Orchestration Framework', href: '/projects/multi-agent-orchestration-framework', shortcut: '03' },
+  { group: 'Flagship Work', label: 'Universal Optimization Workbench', href: '/projects/universal-optimization-workbench', shortcut: '04' },
+  { group: 'Flagship Work', label: 'QueueForge', href: '/projects/queueforge', shortcut: '05' },
+  { group: 'Actions', label: 'Download Resume PDF', href: '/documents/Ankit_Kumar_Arya_Resume.pdf', shortcut: '↓' },
+  { group: 'Actions', label: 'Copy Email (ankitarya2301@gmail.com)', action: 'copy-email', shortcut: '⌘C' },
+];
+---
+
+<div
+  id="cmd-palette-overlay"
+  class="fixed inset-0 z-[100] hidden items-start justify-center bg-black/70 backdrop-blur-sm px-4 pt-[12vh]"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Command palette"
+>
+  <div class="w-full max-w-xl bg-[#0B0D10] border border-white/[0.12] rounded-lg shadow-2xl overflow-hidden">
+    <div class="flex items-center gap-3 px-4 py-3 border-b border-white/[0.08]">
+      <span class="font-mono text-[11px] text-[#5C6470]">⌘K</span>
+      <input
+        id="cmd-palette-input"
+        type="text"
+        placeholder="Jump to page, project, or action..."
+        autocomplete="off"
+        class="w-full bg-transparent text-sm text-[#F4F6F8] placeholder-[#5C6470] focus:outline-none"
+      />
+      <button
+        id="cmd-palette-close"
+        type="button"
+        class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] hover:text-[#F4F6F8] px-1.5 py-0.5 border border-white/[0.08] rounded"
+      >
+        Esc
+      </button>
+    </div>
+
+    <ul id="cmd-palette-list" class="max-h-[55vh] overflow-y-auto py-2">
+      {items.map((item) => (
+        <li
+          data-label={`${item.group} ${item.label}`.toLowerCase()}
+          data-href={item.href || ''}
+          data-action={item.action || ''}
+        >
+          {item.href ? (
+            <a
+              href={item.href}
+              class="flex items-center justify-between gap-4 px-4 py-2.5 text-sm text-[#949BA8] hover:text-[#F4F6F8] hover:bg-white/[0.04] transition-colors"
+            >
+              <span class="flex items-center gap-3 min-w-0">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] w-24 flex-shrink-0 truncate">
+                  {item.group}
+                </span>
+                <span class="truncate text-[#F4F6F8]">{item.label}</span>
+              </span>
+              <span class="font-mono text-[10px] text-[#5C6470] flex-shrink-0">{item.shortcut}</span>
+            </a>
+          ) : (
+            <button
+              type="button"
+              data-copy-btn
+              class="w-full flex items-center justify-between gap-4 px-4 py-2.5 text-sm text-[#949BA8] hover:text-[#F4F6F8] hover:bg-white/[0.04] transition-colors text-left cursor-pointer"
+            >
+              <span class="flex items-center gap-3 min-w-0">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] w-24 flex-shrink-0 truncate">
+                  {item.group}
+                </span>
+                <span class="truncate text-[#F4F6F8] cmd-copy-label">{item.label}</span>
+              </span>
+              <span class="font-mono text-[10px] text-[#5C6470] flex-shrink-0">{item.shortcut}</span>
+            </button>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<script>
+  const overlay = document.getElementById('cmd-palette-overlay');
+  const input = document.getElementById('cmd-palette-input') as HTMLInputElement | null;
+  const closeBtn = document.getElementById('cmd-palette-close');
+  const listItems = Array.from(document.querySelectorAll<HTMLLIElement>('#cmd-palette-list > li'));
+
+  function openPalette() {
+    if (!overlay) return;
+    overlay.classList.remove('hidden');
+    overlay.classList.add('flex');
+    if (input) {
+      input.value = '';
+      filterItems('');
+      setTimeout(() => input.focus(), 10);
+    }
+  }
+
+  function closePalette() {
+    if (!overlay) return;
+    overlay.classList.add('hidden');
+    overlay.classList.remove('flex');
+  }
+
+  function filterItems(query: string) {
+    const q = query.trim().toLowerCase();
+    listItems.forEach((li) => {
+      const label = li.getAttribute('data-label') || '';
+      li.style.display = !q || label.includes(q) ? '' : 'none';
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (overlay?.classList.contains('hidden')) openPalette();
+      else closePalette();
+    } else if (e.key === 'Escape' && overlay && !overlay.classList.contains('hidden')) {
+      closePalette();
+    }
+  });
+
+  document.querySelectorAll('[data-open-cmd]').forEach((btn) => {
+    btn.addEventListener('click', openPalette);
+  });
+
+  closeBtn?.addEventListener('click', closePalette);
+  overlay?.addEventListener('click', (e) => {
+    if (e.target === overlay) closePalette();
+  });
+  input?.addEventListener('input', () => filterItems(input.value));
+
+  document.querySelector('[data-copy-btn]')?.addEventListener('click', async () => {
+    const label = document.querySelector('.cmd-copy-label');
+    try {
+      await navigator.clipboard.writeText('ankitarya2301@gmail.com');
+      if (label) label.textContent = 'Copied ankitarya2301@gmail.com ✓';
+      setTimeout(() => {
+        if (label) label.textContent = 'Copy Email (ankitarya2301@gmail.com)';
+        closePalette();
+      }, 900);
+    } catch {
+      if (label) label.textContent = 'Copy failed';
+    }
+  });
+</script>
