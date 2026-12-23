@@ -1,28 +1,32 @@
 ---
 title: "QueueForge"
-description: "Multi-industry queuing simulation platform supporting priority, multi-stage, and batching."
+description: "Deterministic, offline queuing simulation platform for testing counters, queue rules, and disruptions before changing the floor."
 pubDate: 2026-09-05
-tags: ["Operations Simulation", "Software", "Simulation"]
-metrics: ["5_LAYER_EXCEL_IMPORT", "TIME_SCRUBBING"]
+tags: ["Operations Simulation", "React", "TypeScript", "Vite", "Vitest"]
+metrics: ["5_LAYER_IMPORT", "11_PRESETS", "77_UNIT_TESTS", "93%_LESS_BLOCKING"]
 isFlagship: true
 order: 5
 ---
 
-## 01 // PROBLEM
-Traditional queuing models often fail to capture the complexity of real-world multi-industry scenarios involving priority, balking, and breakdowns. QueueForge provides a high-fidelity simulation environment to model and analyze these dynamics.
+## Overview
 
-## 02 // ARCHITECTURE
-- **Core:** Event-driven simulation engine.
-- **Features:** Supports multi-stage queues, batching, balking, reneging, and jockeying.
-- **Data:** Offline 5-layer Excel import for complex scenario configuration.
-- **UI:** Time-scrubbing playback for visual simulation analysis.
+QueueForge is a deterministic, offline queuing simulation platform engineered to model, test, and optimize service counters, queue discipline rules, and operational disruptions before making physical floor changes.
 
-## 03 // OUTCOMES
-- Created a robust platform for simulating complex service environments.
-- Identified performance bottlenecks (analysis tab slows between 150–900 customers).
-- Provided a professional-grade tool for operations research and capacity planning.
+## Role & Contribution
 
-## 04 // EVIDENCE
-- [TODO: Simulation Playback Screenshots]
-- [TODO: Performance Benchmarks]
-- Repo: [Private Repository]
+- **Product Ownership:** Owned product scope definition, phase execution plans, and acceptance testing standards.
+- **Implementation:** Implemented with Claude Code, ensuring robust frontend performance and deterministic simulation accuracy.
+
+## System Architecture & Engineering
+
+- **Tech Stack:** React, TypeScript, Vite, SheetJS (`xlsx`), Fuse.js, Vitest, and Playwright.
+- **Simulation Engine:** Unified cascade engine supporting Priority, Multi-Stage, Batch, Balking, Reneging, Breakdowns, and Jockeying rules.
+- **Data Ingestion & Playback:** 5-layer Excel import pipeline with pure timeline playback and offline rule-based narratives.
+
+## Outcomes & Verification
+
+- **Presets & Testing:** 11 built-in presets; 77 Vitest and 12 Playwright tests passing at last recorded run.
+- **Performance Optimization:** Memoizing 11 chart components reduced main-thread blocking by 93%.
+- **Hardest Bug & Fix:** Resolved infinite queue-bounce at zero jockeying threshold by strictly limiting each job to one jockey per rebalance call.
+- **Known Limitations:** Analysis tab blocks 3.4%–10% frame time at 150–900 customers; approximate Gantt playhead; accepted/mitigated SheetJS advisories.
+- **Repository:** Maintained as a private repository.

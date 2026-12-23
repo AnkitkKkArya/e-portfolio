@@ -1,29 +1,47 @@
 ---
 title: "Universal Optimization Workbench"
-description: "Hybrid React + FastAPI workbench uniting PuLP/CBC, OR-Tools, SciPy, SymPy, Gemini parsing, and PaddleOCR."
+description: "Full-stack operations research suite combining deterministic OR solvers (PuLP, OR-Tools, SciPy), PaddleOCR document parsing, and local LLM translation."
 pubDate: 2026-07-20
 tags: ["Operations Research", "React", "FastAPI", "OR-Tools", "PaddleOCR"]
-metrics: ["PULP_ORTOOLS_SCIPY", "PADDLEOCR", "GEMINI_GENAI"]
+repoUrl: "https://github.com/AnkitkKkArya/universal-optimizer"
+metrics: ["PULP_ORTOOLS_SCIPY", "PADDLEOCR", "LOCAL_LLM_FALLBACK", "943000_REGRESSION"]
 isFlagship: true
 order: 4
 ---
 
-## Problem
-Mathematical optimization tools are powerful but hard to use for non-specialists due to rigid modeling syntax. This workbench bridges plain-language problem descriptions, image-based inputs, and industrial solvers inside a single web interface.
+## Overview
 
-## Architecture
-- **Frontend (`frontend/`):** React + Vite interface (`vite build`, `oxlint`) for configuring models, uploading inputs, and inspecting solver outputs.
-- **Backend (`backend/`):** FastAPI (`0.115.0`) + Uvicorn (`0.30.0`) with Pydantic (`2.7.0`) validation and `sse-starlette` (`2.1.0`) for streaming progress.
-- **Solver & Math Stack:** `pulp[cbc]`, Google `ortools` (`9.15.6755`), `scipy`, `numpy`, and `sympy` (`1.13.0`).
-- **AI & Document Ingestion:** `google-genai` (`1.0.0`) for plain-language problem parsing, `paddleocr` (`3.7.0`) + `paddlepaddle` (`3.3.1`) for reading parameters from images, plus `python-docx` and `openpyxl` for document/spreadsheet support.
+The Universal Optimization Workbench is a comprehensive Operations Research and mathematical optimization platform. It bridges unstructured problem descriptions and raw documents with exact mathematical solvers, guaranteeing that optimization problems are solved deterministically by mathematical engines rather than generative language models.
 
-## Outcomes
-- Verified solver regression targets: `943,000` (production planning) and `38` (knapsack).
-- Combines natural-language formulation, OCR extraction, and exact mathematical optimization behind one API.
+<figure class="my-8 border border-white/[0.08] bg-white/[0.02] p-2">
+  <img src="/images/projects/universal-optimizer/01-overview.png" alt="Universal Optimization Workbench Overview" class="w-full h-auto rounded" />
+  <figcaption class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] pt-2 px-1">Fig 1. Optimization Workbench Dashboard</figcaption>
+</figure>
 
-## Trade-Offs & Deployment Constraints
-- Heavy Python dependencies (`paddlepaddle`, `paddleocr`, `ortools`) make the backend incompatible with serverless hosts like Vercel; recommended deployment is **hybrid** (Vercel for `frontend/` + containerized Railway/Render/Hugging Face Spaces for `backend/`).
+## Role & Contribution
 
-## Evidence
-- Repository: Private repository
-- `[TODO: Add screenshots of solver output and OCR parsing flow]`
+- **Problem Design & Standards:** Owned mathematical problem formulations, architectural decoupling between LLM translation and deterministic solvers, and rigorous regression testing standards.
+- **Implementation:** Built using React, FastAPI, and operations research libraries, directed through AI coding tools.
+
+<figure class="my-8 border border-white/[0.08] bg-white/[0.02] p-2">
+  <img src="/images/projects/universal-optimizer/02-interaction.png" alt="Solver Configuration & Results Interaction" class="w-full h-auto rounded" />
+  <figcaption class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] pt-2 px-1">Fig 2. Solver Configuration & Solution Inspector</figcaption>
+</figure>
+
+## System Architecture & Engineering
+
+- **Frontend:** React + Vite (`frontend/`) supporting real-time Server-Sent Events (SSE) streaming for solver progress and logs.
+- **Backend Core:** FastAPI + Uvicorn (`backend/`) orchestrating modular engines: `solver.py`, `dp_solver.py`, `nlp_solver.py`, `vrp_solver.py`, `model_sanity_check.py`, `validator.py`, `file_parser.py`, `log_parser.py`, `ocr_pipeline.py`, `llm_providers.py`, and `nlp_parser.py`.
+- **Mathematical & AI Stack:** `pulp[cbc]`, `ortools`, `scipy`, `numpy`, `sympy`, local-first Ollama LLM translation with `google-genai` fallback, and `paddleocr`/`paddlepaddle` for visual document ingestion.
+- **Execution Principle:** The LLM translates natural language or OCR text into structured mathematical parameters, while deterministic math solvers (PuLP/OR-Tools/SciPy) compute the final optimal solution.
+
+<figure class="my-8 border border-white/[0.08] bg-white/[0.02] p-2">
+  <video controls muted loop playsinline src="/images/projects/universal-optimizer/demo.webm" class="w-full h-auto rounded"></video>
+  <figcaption class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] pt-2 px-1">Fig 3. End-to-End Optimization Demo</figcaption>
+</figure>
+
+## Outcomes & Verification
+
+- **Regression Targets:** Strictly validated against benchmark regression standards including Production Planning (= 943,000) and Knapsack (= 38).
+- **Testing & Deployment:** Verified via integration validation scripts (`paddleocr_test.py`, `ollama_comparison_test.py`). Hybrid deployment architecture combining Vercel frontend with containerized backend services.
+- **Repository:** Open source repository available at [universal-optimizer](https://github.com/AnkitkKkArya/universal-optimizer).

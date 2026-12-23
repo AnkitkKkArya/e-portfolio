@@ -1,30 +1,53 @@
 ---
 title: "Multi-Agent Orchestration Framework"
-description: "Local-first Ollama multi-agent system spanning symmetric Debate Arena, Supervisor/Worker, Reflection, and LangGraph workflows."
+description: "Production-grade local multi-agent orchestration framework implementing adversarial debate, supervisor supervision, and reflection loops on local Ollama models."
 pubDate: 2026-08-10
 tags: ["AI Systems", "Python", "FastAPI", "Ollama", "LangGraph"]
-metrics: ["QWEN2.5_7B", "SYMMETRIC_DEBATE", "SQLITE"]
+repoUrl: "https://github.com/AnkitkKkArya/debate-arena"
+metrics: ["3_AGENT_PATTERNS", "5/5_COVERAGE", "8GB_VRAM", "FULLY_LOCAL"]
 isFlagship: true
 order: 3
 ---
 
-## Problem
-Single-pass LLM prompts struggle with bias, ungrounded claims, and complex multi-step synthesis. This work explores structured multi-agent patterns—symmetric debate, supervisor/worker, and reflection—engineered to run sequentially on consumer laptop hardware (8 GB VRAM via local Ollama).
+## Overview
 
-## Architecture (`debate-arena` & `AIOA`)
-- **Debate Arena (`FastAPI` + `Uvicorn` + `SQLite`):**
-  - **Sequential execution:** Two advocates (`Position A` and `Position B`) and an impartial `Judge` share one Ollama `qwen2.5:7b` instance—never called in parallel due to VRAM limits.
-  - **Symmetric by construction:** Both sides use the exact same prompt template (`agents/roles.py:ADVOCATE_SYSTEM_TEMPLATE`) with randomized label assignment (`A` vs `B`) and randomized speaking order logged per debate.
-  - **Two-call Judge:** Free-form reasoning in call 1, followed by a short structured verdict extraction in call 2.
-  - **Grounding & Research:** Fetches peer-reviewed papers via Semantic Scholar (`semantic_scholar.py`) and optional DuckDuckGo snippets (`web_search.py`).
-  - **Diagnostics:** Includes `symmetry-check` (re-judges transcripts with A/B labels swapped), `judge_bias_check.py`, and `hedging_analysis.py`.
-- **AIOA Companion System:** Local Python/TUI workflow (`langgraph`, `langchain-ollama`, `textual`, `rich`, `pydantic`, `yt-dlp`, `playwright`, `beautifulsoup4`) for agentic web/media automation.
+The Multi-Agent Orchestration Framework is a robust, fully local AI systems architecture designed to execute adversarial debate, supervisor evaluation, and self-reflection loops. Running entirely on local hardware (8 GB VRAM via Ollama), it eliminates third-party API dependencies while achieving high reliability and strict grounding.
 
-## What Went Wrong & Key Findings
-- Earlier asymmetric Proponent/Opponent prompts produced a **persistent 9–10/10 verdict bias** toward the Proponent regardless of the underlying topic.
-- Replacing defend/attack framing with two explicitly stated, independently framed affirmative positions eliminated that structural asymmetry.
-- Single-model sequential calls trade wall-clock speed for reliable execution within 8 GB VRAM.
+<figure class="my-8 border border-white/[0.08] bg-white/[0.02] p-2">
+  <img src="/images/projects/debate-arena/01-overview.png" alt="Multi-Agent Debate Arena Architecture" class="w-full h-auto rounded" />
+  <figcaption class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] pt-2 px-1">Fig 1. Debate Arena System Overview</figcaption>
+</figure>
 
-## Evidence
-- API Docs (local): `POST /debates`, `GET /debates/{id}`, `POST /research`, `POST /research/debate`, `POST /research/supervisor`.
-- Repository: Private repository
+## Role & Contribution
+
+- **Architecture & Ownership:** Owned system architecture, test suite design, and root-cause failure diagnosis across orchestration loops.
+- **Implementation:** Built and refined in collaboration with Claude Code.
+
+<figure class="my-8 border border-white/[0.08] bg-white/[0.02] p-2">
+  <img src="/images/projects/debate-arena/02-interaction.png" alt="Agent Interaction & Orchestration Flow" class="w-full h-auto rounded" />
+  <figcaption class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] pt-2 px-1">Fig 2. Adversarial Debate & Supervisor Interaction</figcaption>
+</figure>
+
+## System Architecture & Engineering
+
+- **Local LLM Stack:** Sequential execution using Ollama (`qwen2.5:7b` vs `llama3.1:8b`) optimized for 8 GB VRAM; FastAPI, Uvicorn, and SQLite backend.
+- **Context & Grounding:** Per-entity regex map-reduce addressing "Lost in the Middle" context degradation; deterministic company and tool name verification.
+- **Adversarial Mechanics:** Symmetric Position A/B debate (`agents/roles.py:ADVOCATE_SYSTEM_TEMPLATE`) with randomized labels/order and a rigorous two-call Judge.
+- **Companion CLI / TUI (AIOA):** Integrated toolkit leveraging `langgraph`, `langchain-ollama`, `textual`, `rich`, `pydantic`, `yt-dlp`, `playwright`, and `beautifulsoup4`.
+
+<figure class="my-8 border border-white/[0.08] bg-white/[0.02] p-2">
+  <img src="/images/projects/aioa/demo.gif" alt="AIOA Companion TUI Demo" class="w-full h-auto rounded" />
+  <figcaption class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] pt-2 px-1">Fig 3. AIOA Terminal User Interface Demo</figcaption>
+</figure>
+
+## Outcomes & Verification
+
+- **Reliability & Coverage:** Improved test coverage from 2–3/5 to 5/5 across 3 stress runs; verdict parser reliability increased from 0/5 to 5/5.
+- **Citation & Grounding:** Reduced citation fabrication from 13.4% down to 3.8% (subsequently superseded by strict retrieval grounding); flagged questionable items reduced from 16 to 11 with zero missed fabrications.
+- **Performance & Testing:** Evaluated across 5 topics / 25 debates (~60/40 topic-dependent lean). Validated via `tests/harsh_stress_test.py` (5 test functions) with full runtimes between 145–163 s.
+- **Repositories:** Open source repositories available at [debate-arena](https://github.com/AnkitkKkArya/debate-arena) and [AIOA](https://github.com/AnkitkKkArya/AIOA).
+
+<figure class="my-8 border border-white/[0.08] bg-white/[0.02] p-2">
+  <img src="/images/projects/debate-arena/01-overview.png" alt="Orchestration Metrics & Validation Summary" class="w-full h-auto rounded" />
+  <figcaption class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] pt-2 px-1">Fig 4. Stress Test & Performance Metrics</figcaption>
+</figure>

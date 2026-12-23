@@ -1,15 +1,41 @@
 ---
 title: "Robotics RL Simulator"
-description: "From-scratch MuJoCo 3.10 + custom PyTorch PPO simulator for Franka Panda arm reach and Unitree Go1 quadruped locomotion."
+description: "From-scratch MuJoCo 3.10 + custom PyTorch PPO simulator for Franka Panda arm reach/grasp and Unitree Go1 quadruped locomotion."
 pubDate: 2026-02-15
 tags: ["Robotics", "RL", "MuJoCo", "PyTorch", "Gymnasium"]
-metrics: ["MUJOCO_3.10", "CUSTOM_PPO", "PYTORCH"]
+repoUrl: "https://github.com/AnkitkKkArya/robotics-rl-sim"
+metrics: ["MUJOCO_3.10", "CUSTOM_PPO", "20/20_GRASP", "30/30_TESTS"]
 isFlagship: false
 order: 11
 ---
 
-A from-scratch, physics-based robotics reinforcement learning simulator built on **MuJoCo 3.10** (`mujoco_menagerie` models for **Franka Emika Panda** and **Unitree Go1**), **Gymnasium 1.3.0**, and **PyTorch 2.13.0** (`tensorboard`, `numpy`, `pyyaml`, `imageio[ffmpeg]`).
+## Overview
 
-- **Custom PPO (`agents/`):** Hand-rolled clipped surrogate objective, clipped value loss, GAE, orthogonal initialization, and KL-based early stopping (rather than relying on Stable-Baselines3, which is kept only as an optional dev comparison dependency).
-- **Control Design:** Position-delta PD control matching native `<position>` actuators on both robots, with CPU-parallel MuJoCo environments and GPU policy/value updates targeting an 8 GB VRAM laptop.
-- **Status & Scope:** Full environment, PPO, YAML training loop (`arm_reach.yaml`, `quadruped_walk.yaml`), evaluation, video recording, and `pytest` infrastructure are implemented and smoke-tested. `ArmGraspEnv` is scaffolded as an untrained stretch goal, and no sim-to-real transfer or uneven-terrain randomization is claimed.
+The Robotics RL Simulator is a custom reinforcement learning environment and training pipeline built from scratch using MuJoCo 3.10 and PyTorch. It tackles complex continuous control tasks including Franka Panda robotic arm reaching/grasping and Unitree Go1 quadruped locomotion.
+
+<figure class="my-8 border border-white/[0.08] bg-white/[0.02] p-2">
+  <video controls muted loop playsinline src="/images/projects/robotics-rl-sim/rollout.mp4" class="w-full h-auto rounded"></video>
+  <figcaption class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] pt-2 px-1">Fig 1. Franka Panda Reach Rollout</figcaption>
+</figure>
+
+## System Architecture & Engineering
+
+- **Tech Stack:** MuJoCo 3.10, Gymnasium 1.3.0, PyTorch 2.13.0, custom PPO implementation.
+- **Environment Design:** Custom reward functions, observation spaces, and physics XML configurations for manipulator and quadruped agents.
+
+<figure class="my-8 border border-white/[0.08] bg-white/[0.02] p-2">
+  <video controls muted loop playsinline src="/images/projects/robotics-rl-sim/arm_grasp_rollout.mp4" class="w-full h-auto rounded"></video>
+  <figcaption class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] pt-2 px-1">Fig 2. Franka Panda Precision Grasp Rollout</figcaption>
+</figure>
+
+## Outcomes & Verification
+
+- **Performance Metrics:** Arm reach tasks achieved 100% success rate; arm grasp achieved 20/20 successful grasps after resolving and correcting contact geometry naming discrepancies.
+- **Locomotion:** Unitree Go1 quadruped successfully passed baseline standing and balance stages.
+- **Testing:** 30/30 unit and integration tests passing.
+- **Repository:** Open source repository available at [robotics-rl-sim](https://github.com/AnkitkKkArya/robotics-rl-sim).
+
+<figure class="my-8 border border-white/[0.08] bg-white/[0.02] p-2">
+  <img src="/images/projects/robotics-rl-sim/metrics.png" alt="Training & Evaluation Curves" class="w-full h-auto rounded" />
+  <figcaption class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] pt-2 px-1">Fig 3. Training Reward Curves & Success Metrics</figcaption>
+</figure>

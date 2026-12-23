@@ -1,32 +1,52 @@
 ---
 title: "Learning Culture Maturity Index (LCMI)"
-description: "Solo-built full-stack diagnostic web app with 8-dimension survey flow, weighted maturity scoring, and executive dashboards."
+description: "Solo-built full-stack diagnostic web app converting learning culture into a 10-dimension scored maturity index with Google Sheets sync and executive dashboards."
 pubDate: 2026-06-01
 tags: ["HR Analytics", "React", "Vite", "Tailwind CSS", "Recharts"]
 liveUrl: "https://tvsm-culture-diagnostic.vercel.app"
-metrics: ["SOLO_BUILD", "8_DIMENSIONS", "13_VIEWS"]
+metrics: ["SOLO_APP_BUILD", "10_DIMENSIONS", "49_ITEMS", "LIVE_APP"]
 isFlagship: true
 order: 2
 ---
 
-## Problem
-Organizations often measure learning culture through manual spreadsheets or static surveys that fail to surface dimension-level gaps. The goal was to build a self-contained diagnostic web app that collects structured responses, scores maturity consistently, and translates results into actionable dashboards for leadership.
+## Overview
 
-## Architecture
-- **Solo Build:** Designed, built, and deployed end-to-end independently using React, Vite, Tailwind CSS (`@tailwindcss/vite`), and `react-router-dom`.
-- **Survey Flow:** Landing → Demographics → 8 dimension screens → Open-ended feedback → Confirmation, backed by React Context (`SurveyContext`).
-- **Analytics Dashboard (behind PIN gate):** Overview, Heatmap, Dimension Dive, Respondents, Recommendations, and Export views powered by `DashboardContext` and `recharts`.
-- **Scoring Engine (`scoring.js`):** Normalized `scoreResponse()` and `computeAggregateDimensionScores()` to return a consistent maturity object shape (`level`, `label`, `color`, `bgColor`, `textColor`), fixing a shape mismatch that previously broke downstream dashboard views.
-- **Export & Reporting:** Client-side PDF/spreadsheet export via `jspdf`, `html2canvas`, and `xlsx`.
+The Learning Culture Maturity Index (LCMI) is a solo-built, full-stack diagnostic web application developed in collaboration with TVS Motor Company alongside the Talent Management coursework at IIM Raipur (Group 12, 7 academic deliverables). It translates organizational learning culture into a rigorous, quantitative 10-dimension scored maturity index complete with executive dashboards, data export capabilities, and real-time Google Sheets synchronization.
 
-## Outcomes
-- Live deployed frontend at [tvsm-culture-diagnostic.vercel.app](https://tvsm-culture-diagnostic.vercel.app).
-- Unified survey collection and visual diagnostic reporting inside one lightweight client-side app.
+<figure class="my-8 border border-white/[0.08] bg-white/[0.02] p-2">
+  <img src="/images/projects/lcmi/01-overview.png" alt="LCMI Executive Dashboard Overview" class="w-full h-auto rounded" />
+  <figcaption class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] pt-2 px-1">Fig 1. Executive Dashboard & Dimension Breakdown</figcaption>
+</figure>
 
-## Trade-Offs & Notes
-- Company-confidential exports and raw respondent data are excluded from the public portfolio.
-- Authentication uses a lightweight client-side PIN gate suitable for internal prototype demos rather than enterprise SSO.
+## Role & Contribution
 
-## Evidence
-- Live App: [https://tvsm-culture-diagnostic.vercel.app](https://tvsm-culture-diagnostic.vercel.app)
-- Repository: Private repository
+- **Solo Builder:** Architected and implemented the entire diagnostic web application, including survey flows, scoring algorithms, export utilities, and deployment pipelines, directed through AI coding tools.
+- **Academic & Industry Integration:** Bridged organizational theory with practical HR analytics for TVS Motor Company, producing 7 structured academic deliverables and a live deployment.
+
+<figure class="my-8 border border-white/[0.08] bg-white/[0.02] p-2">
+  <img src="/images/projects/lcmi/02-interaction.png" alt="LCMI Survey & Analytics Interaction" class="w-full h-auto rounded" />
+  <figcaption class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] pt-2 px-1">Fig 2. Diagnostic Survey & Scoring Interface</figcaption>
+</figure>
+
+## System Architecture & Engineering
+
+- **Frontend & Styling:** React, Vite, Tailwind CSS (`@tailwindcss/vite`), `react-router-dom`, and Recharts for data visualization.
+- **Diagnostic Framework:** Synthesized 10 dimensions from 9 foundational frameworks (DLOQ, Edmondson, Senge, Garvin, Bersin HILO, Argyris & Schön, Pedler et al., CIPD, and industry benchmarks).
+- **Survey Structure:** 49 frequency-based 1–6 Likert items (no neutral midpoint) plus 1 optional open-ended qualitative question, organized under anonymized section titles.
+- **Scoring Engine:** Applies weighted dimension calculations—including a 1.3× multiplier on Strategic Leadership (Dim 7) and Psychological Safety (Dim 8), bringing total weight to 10.6—mapped across a 5-level maturity model (L1 Reactive to L5 Generative).
+- **Data & Export Pipeline:** Resolved scoring shape mismatches in `scoring.js` (`level`, `label`, `color`, `bgColor`, `textColor`) and integrated client-side export pipelines (`jspdf`, `html2canvas`, `xlsx`) alongside Google Sheets synchronization.
+
+<figure class="my-8 border border-white/[0.08] bg-white/[0.02] p-2">
+  <video controls muted loop playsinline src="/images/projects/lcmi/demo.webm" class="w-full h-auto rounded"></video>
+  <figcaption class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] pt-2 px-1">Fig 3. Interactive Diagnostic Workflow Demo</figcaption>
+</figure>
+
+## Outcomes & Trade-offs
+
+- **Production Deployment:** Deployed and actively maintained at [tvsm-culture-diagnostic.vercel.app](https://tvsm-culture-diagnostic.vercel.app).
+- **Privacy & Compliance:** Proprietary TVS pilot scores and raw organizational exports are excluded to ensure data privacy and confidentiality. Protected via PIN-gate authentication trade-off for restricted evaluation access.
+
+<figure class="my-8 border border-white/[0.08] bg-white/[0.02] p-2 max-w-xs mx-auto">
+  <img src="/images/projects/lcmi/03-mobile.png" alt="LCMI Mobile Responsive View" class="w-full h-auto rounded" />
+  <figcaption class="font-mono text-[10px] uppercase tracking-wider text-[#5C6470] pt-2 px-1">Fig 4. Mobile Responsive Layout</figcaption>
+</figure>
