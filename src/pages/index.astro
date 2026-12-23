@@ -1,6 +1,12 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { Terminal, ArrowRight, Cpu, Briefcase, Award, ShieldCheck } from 'lucide-astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { ArrowRight } from 'lucide-astro';
+
+const flagshipProjects = (await getCollection('projects'))
+  .filter(p => p.data.isFlagship)
+  .sort((a, b) => a.data.order - b.data.order);
 ---
 
 <BaseLayout>
@@ -12,7 +18,7 @@ import { Terminal, ArrowRight, Cpu, Briefcase, Award, ShieldCheck } from 'lucide
     </div>
 
     <!-- Main Hero -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-24">
       <div class="lg:col-span-8 space-y-6">
         <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-[var(--color-text-primary)]">
           Operations, Strategy <span class="text-[var(--color-accent-primary)]">&times;</span> Applied AI.
@@ -73,5 +79,48 @@ import { Terminal, ArrowRight, Cpu, Briefcase, Award, ShieldCheck } from 'lucide
         </div>
       </div>
     </div>
+
+    <!-- Flagship Showcase -->
+    <section class="space-y-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] font-mono text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest">
+            <span class="w-2 h-2 rounded-full bg-[var(--color-accent-signal)]"></span>
+            flagship_work
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-[var(--color-text-primary)] tracking-tight">
+            Selected <span class="text-[var(--color-accent-primary)]">Case Studies</span>
+          </h2>
+        </div>
+        <a href="/projects" class="font-mono text-sm text-[var(--color-accent-primary)] hover:underline flex items-center gap-2 group">
+          View all projects <ArrowRight class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {flagshipProjects.slice(0, 3).map((project) => (
+          <ProjectCard 
+            title={project.data.title}
+            description={project.data.description}
+            tags={project.data.tags}
+            metrics={project.data.metrics}
+            slug={project.id}
+            isFlagship={true}
+          />
+        ))}
+        {flagshipProjects.slice(3, 5).map((project) => (
+          <div class="md:col-span-2 lg:col-span-1">
+            <ProjectCard 
+              title={project.data.title}
+              description={project.data.description}
+              tags={project.data.tags}
+              metrics={project.data.metrics}
+              slug={project.id}
+              isFlagship={true}
+            />
+          </div>
+        ))}
+      </div>
+    </section>
   </div>
 </BaseLayout>

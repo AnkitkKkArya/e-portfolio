@@ -1,6 +1,7 @@
 {
   "name": "e-portfolio",
   "version": "1.0.0",
+  "type": "module",
   "description": "Ankit Kumar Arya - Professional E-Portfolio (Operations/Consulting + Applied AI Hybrid)",
   "scripts": {
     "dev": "astro dev",
@@ -24,6 +25,7 @@
   "license": "MIT",
   "devDependencies": {
     "@astrojs/mdx": "^8.2.1",
+    "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
     "@typescript-eslint/eslint-plugin": "^8.77.0",
     "@typescript-eslint/parser": "^8.77.0",

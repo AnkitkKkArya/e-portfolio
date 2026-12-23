@@ -1,0 +1,31 @@
+---
+title: "Multi-Agent Orchestration Framework"
+description: "Reusable local framework implementing debate, supervisor/worker, and reflection patterns."
+pubDate: 2026-08-10
+tags: ["AI", "Systems", "Python", "FastAPI", "Ollama"]
+metrics: ["OLLAMA_POWERED", "8GB_VRAM_OPT"]
+isFlagship: true
+order: 3
+---
+
+## 01 // PROBLEM
+Standard LLM interactions are often linear and lack the critical thinking or specialization required for complex tasks. This project aimed to implement advanced multi-agent patterns (debate, supervisor/worker, reflection) to improve task accuracy and fact-checking reliability on local hardware.
+
+## 02 // ARCHITECTURE
+- **Framework:** Python-based orchestration using FastAPI.
+- **Local LLM:** Optimized for Ollama `qwen2.5:7b` to run efficiently on 8 GB VRAM.
+- **Patterns:**
+  - **Debate:** Multi-agent argumentation to reduce hallucination.
+  - **Supervisor/Worker:** Task decomposition and delegation.
+  - **Reflection:** Self-correction loops for output refinement.
+- **Persistence:** SQLite for agent memory and session history.
+
+## 03 // OUTCOMES
+- Identified ~60/40 topic-dependent role bias in debate scenarios.
+- Fixed synthesis drops across 5/5 entities using deterministic map-reduce patterns.
+- Built a functional PDF observability dashboard for monitoring agent reasoning.
+
+## 04 // EVIDENCE
+- [TODO: Agent Interaction Logs]
+- [TODO: Observability Dashboard Screenshots]
+- Repo: [Private Repository]

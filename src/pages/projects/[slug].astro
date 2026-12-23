@@ -1,0 +1,98 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map(project => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, description, tags, metrics, liveUrl, repoUrl } = project.data;
+---
+
+<BaseLayout>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+    <!-- Header -->
+    <header class="space-y-8 mb-16">
+      <a href="/projects" class="font-mono text-xs text-[var(--color-accent-primary)] hover:underline">
+        ← BACK_TO_PROJECTS
+      </a>
+      
+      <div class="space-y-4">
+        <div class="flex flex-wrap gap-2">
+          {tags.map(tag => (
+            <span class="font-mono text-[10px] uppercase tracking-wider text-[var(--color-accent-primary)] bg-[var(--color-accent-primary)]/5 px-2 py-0.5 rounded border border-[var(--color-accent-primary)]/20">
+              {tag}
+            </span>
+          ))}
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-bold text-[var(--color-text-primary)] tracking-tight">
+          {title}
+        </h1>
+        <p class="text-xl text-[var(--color-text-secondary)] leading-relaxed">
+          {description}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-6 pt-6 border-t border-[var(--color-border-subtle)]">
+        {metrics?.map(metric => (
+          <div class="space-y-1">
+            <div class="font-mono text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest">metric</div>
+            <div class="font-mono text-sm text-[var(--color-accent-signal)]">{metric}</div>
+          </div>
+        ))}
+        {liveUrl && (
+          <div class="space-y-1">
+            <div class="font-mono text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest">live_deployment</div>
+            <a href={liveUrl} target="_blank" rel="noopener noreferrer" class="font-mono text-sm text-[var(--color-accent-primary)] hover:underline">
+              {new URL(liveUrl).hostname} ↗
+            </a>
+          </div>
+        )}
+        {repoUrl && (
+          <div class="space-y-1">
+            <div class="font-mono text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest">repository</div>
+            <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="font-mono text-sm text-[var(--color-accent-primary)] hover:underline">
+              View Source ↗
+            </a>
+          </div>
+        )}
+      </div>
+    </header>
+
+    <!-- Content -->
+    <div class="prose prose-invert prose-cyan max-w-none 
+      prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-[var(--color-text-primary)]
+      prose-h2:text-2xl prose-h2:mt-16 prose-h2:mb-8 prose-h2:font-mono prose-h2:text-[var(--color-accent-primary)]
+      prose-p:text-[var(--color-text-secondary)] prose-p:leading-relaxed prose-p:text-lg
+      prose-strong:text-[var(--color-text-primary)]
+      prose-li:text-[var(--color-text-secondary)]
+      prose-code:text-[var(--color-accent-primary)] prose-code:bg-[var(--color-bg-elevated)] prose-code:px-1 prose-code:rounded
+    ">
+      <Content />
+    </div>
+
+    <!-- Footer CTA -->
+    <footer class="mt-24 pt-12 border-t border-[var(--color-border-subtle)]">
+      <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] p-8 rounded-lg text-center space-y-6">
+        <h3 class="text-2xl font-bold text-[var(--color-text-primary)]">Interested in this project?</h3>
+        <p class="text-[var(--color-text-secondary)] max-w-xl mx-auto">
+          Let's discuss the technical implementation, strategic impact, or how similar systems can be applied to your organization.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="/contact" class="px-6 py-3 rounded-md bg-[var(--color-accent-primary)] text-[var(--color-bg-base)] font-semibold font-mono text-sm hover:opacity-90 transition-opacity">
+            Connect on LinkedIn
+          </a>
+          <a href="/projects" class="px-6 py-3 rounded-md bg-[var(--color-bg-elevated)] border border-[var(--color-border-subtle)] text-[var(--color-text-primary)] font-mono text-sm hover:border-[var(--color-accent-primary)]/40 transition-colors">
+            View More Projects
+          </a>
+        </div>
+      </div>
+    </footer>
+  </article>
+</BaseLayout>
